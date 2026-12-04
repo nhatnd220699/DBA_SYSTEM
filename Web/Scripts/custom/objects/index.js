@@ -1629,7 +1629,7 @@ function renderIncidentDirectory(data, state) {
                                                     <div>
                                                         <label class="block text-sm font-mono text-slate-700 dark:text-slate-300 font-medium mb-1.5 flex items-center gap-1.5">
                                                             ${renderIcon('person', 'w-[22px] h-[22px]')}
-                                                            <span>${i18n.owner}</span>
+                                                            <span class="font-mono text-xs font-bold tracking-wider">${i18n.owner}</span>
                                                         </label>
                                                         <input class="w-full bg-white dark:bg-[#060b14] border border-slate-300 dark:border-slate-700 font-sans text-sm px-3 py-2 rounded-lg outline-none focus:border-cyan-300 dark:focus:border-cyan-400 disabled:bg-gray-100" type="text" id="handler-${incident.incidentid}" value="${!incident.uid ? currentUser.employeeCode : incident.uid}" />
                                                     </div>
@@ -1638,7 +1638,7 @@ function renderIncidentDirectory(data, state) {
                                                     <div>
                                                         <label class="block text-sm font-mono text-slate-700 dark:text-slate-300 font-medium mb-1.5 flex items-center gap-1.5">
                                                             ${renderIcon('check_list_rtl', 'w-[22px] h-[22px] shrink-0')}
-                                                            <span>${i18n.status}</span>
+                                                            <span class="font-mono text-xs font-bold tracking-wider">${i18n.status}</span>
                                                         </label>
                                                         <select class="w-full bg-white dark:bg-[#060b14] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-sans text-sm px-3 py-2 rounded-lg outline-none focus:border-cyan-300 dark:focus:border-cyan-400" id="status-${incident.incidentid}">
                                                             <option value="">Select status</option>
