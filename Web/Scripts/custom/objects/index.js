@@ -1,4 +1,4 @@
-﻿import { Toast, ApiClient, renderIcon, NumberUtils, StringUtils } from '../modules/app.js';
+﻿import { Popup, Toast, ActionLock, ApiClient, renderIcon, NumberUtils, StringUtils } from '../modules/app.js';
 
 const
     DBA_ERRORLOG = 'dba_errorlog',
@@ -6,7 +6,8 @@ const
     DBA_DBLOCK_LOG = 'dba_dblock_log',
     DBA_DBBACKUP_LOG = 'dba_dbbackup_log';
 
-const API_ENDPOINT = 'https://QMSAIPortal.quantacn.com/qmhapiportal/api/APIPortal/execute';
+//const API_ENDPOINT = 'https://QMSAIPortal.quantacn.com/qmhapiportal/api/APIPortal/execute'; // Dori update API (20261127)
+const API_ENDPOINT = 'https://QMHQCIAIAPI.quantacn.com/qmhapiportal/api/proxy/execute'; // Dori update API(20261127)
 const API_CONTEXT = Object.freeze({ BU: 'MSSQL', Station: 'AIQuery' });
 const REFRESH_INTERVAL_MS = 12 * 60 * 1000;
 const SEARCH_DEBOUNCE_MS = 500;
@@ -64,6 +65,7 @@ function debounce(callback, waitMs) {
         timerId = setTimeout(() => callback(...args), waitMs);
     };
 }
+
 function escape(value) {
     return StringUtils.escapeHtml(String(value ?? ''));
 }
@@ -86,16 +88,15 @@ let storageServers = [];
 // Global UI & Filter State
 const filterSummary = {
     categories: [
-        { id: DBA_ERRORLOG, label: 'Error Logs', count: 0, icon: 'terminal' },
-        { id: DBA_JOB_ERRORLOG, label: 'Agent Jobs', count: 0, icon: 'schedule' },
-        { id: DBA_DBLOCK_LOG, label: 'Database Lock', count: 0, icon: 'lock_clock' },
-        { id: DBA_DBBACKUP_LOG, label: 'Backup', count: 0, icon: 'cloud_done' },
-
+        { id: DBA_ERRORLOG, label: i18n.errorLogs, count: 0, icon: 'terminal' },
+        { id: DBA_JOB_ERRORLOG, label: i18n.errorJobs, count: 0, icon: 'schedule' },
+        { id: DBA_DBLOCK_LOG, label: i18n.databaseLock, count: 0, icon: 'lock_clock' },
+        { id: DBA_DBBACKUP_LOG, label: i18n.backup, count: 0, icon: 'cloud_done' },
     ],
     severities: [
         {
             id: 'critical',
-            label: 'Critical',
+            label: i18n.critical,
             count: 0,
             dotColor: 'bg-red-400 dark:bg-red-400',
             textColor: 'text-red-800 dark:text-red-400',
@@ -103,7 +104,7 @@ const filterSummary = {
         },
         {
             id: 'high',
-            label: 'High',
+            label: i18n.high,
             count: 0,
             dotColor: 'bg-orange-400 dark:bg-orange-400',
             textColor: 'text-orange-800 dark:text-orange-400',
@@ -111,7 +112,7 @@ const filterSummary = {
         },
         {
             id: 'medium',
-            label: 'Medium',
+            label: i18n.medium,
             count: 0,
             dotColor: 'bg-blue-400 dark:bg-blue-400',
             textColor: 'text-blue-800 dark:text-blue-400',
@@ -119,7 +120,7 @@ const filterSummary = {
         },
         {
             id: 'low',
-            label: 'Low',
+            label: i18n.low,
             count: 0,
             dotColor: 'bg-gray-400 dark:bg-gray-400',
             textColor: 'text-gray-800 dark:text-gray-400',
@@ -252,7 +253,6 @@ async function getErrorSummary() {
 
     } catch (err) {
         console.error(err.message);
-        Toast.error('Unable to load error summary');
     }
 }
 
@@ -378,10 +378,9 @@ async function getAlwaysOnStatus() {
         }
     } catch (err) {
         html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">${err.message}</td></tr>`;
-        Toast.error('Unable to load always on');
     }
 
-    alwaysonBadge.textContent = data && data.length >= 0 ? data.length + ' REPLICAS' : 'REPLICAS';
+    alwaysonBadge.textContent = data && data.length >= 0 ? data.length : 0;
     document.getElementById('table-alwayson').querySelector('tbody').innerHTML = html;
 }
 
@@ -412,21 +411,21 @@ function formatWarningLevel(level) {
         case 'CRITICAL':
             return `
                 <span class="inline-block px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 font-bold text-[11px]">
-                    ${level}
+                    ${i18n.critical}
                 </span>
             `;
 
         case 'WARNING':
             return `
                 <span class="inline-block px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 font-bold text-[11px]">
-                    ${level}
+                    ${i18n.warning}
                 </span>
             `;
 
         default:
             return `
                 <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">
-                    ${level || 'NORMAL'}
+                    ${i18n.normal}
                 </span>
             `;
     }
@@ -457,14 +456,13 @@ async function getLargeTable() {
         }).join('');
 
         if (!html) {
-            html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">No data to display</td></tr>`;
+            html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">${i18n.noData}</td></tr>`;
         }
     } catch (err) {
         html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">${err.message}</td></tr>`;
-        Toast.error('Unable to load large table');
     }
 
-    tableLargeBadge.textContent = data && data.length >= 0 ? data.length + ' LARGE TABLES' : 'LARGE TABLES';
+    tableLargeBadge.textContent = data && data.length >= 0 ? data.length : 0;
 
     const totalCapacity = data?.reduce((acc, item) => { return acc += item.reserved_gb }, 0);
     totalTablesCapacity.textContent = data && data.length >= 0 ? 'TOTAL CAPACITY (' + data.length + ` TABLES): ${NumberUtils.formatNumber(totalCapacity)} GB` : 'TOTAL CAPACITY'
@@ -505,7 +503,7 @@ async function getDiskSpace() {
 
         if (nameEl) nameEl.textContent = storageServers[0].server_name;
         if (ipEl) ipEl.textContent = '[' + storageServers[0].server_ip + ']';
-        if (multipathEl) multipathEl.textContent = 'SAN DISK: ' + storageServers[0].count + ' DISKS';
+        if (multipathEl) multipathEl.textContent = storageServers[0].count;
 
 
         const serverTabs = document.getElementById('san-server-tabs');
@@ -579,7 +577,7 @@ async function getDiskSpace() {
                             <div class="w-full">
                                 <div class="flex justify-between text-[11px] mb-1">
                                     <span class="text-slate-500">
-                                        Used
+                                        ${i18n.used}
                                     </span>
                                     <span class="font-semibold text-slate-700 dark:text-slate-300">
                                         ${usedPercent}%
@@ -594,7 +592,7 @@ async function getDiskSpace() {
                                 </div>
                             </div>
                             <div class="pt-1 text-center">
-                                <span class="inline-block font-mono ${hasFreeAlarm ? 'font-bold text-rose-600 dark:text-rose-600' : 'font-medium text-slate-900 dark:text-slate-100'} text-[12px] tracking-wide">${freePercent}% Free</span> (${storage?.free_space_gb} GB)
+                                <span class="inline-block font-mono ${hasFreeAlarm ? 'font-bold text-rose-600 dark:text-rose-600' : 'font-medium text-slate-900 dark:text-slate-100'} text-[12px] tracking-wide">${freePercent}% ${i18n.free}</span> (${storage?.free_space_gb} GB)
                             </div>
                         </div>
                     </div>
@@ -605,7 +603,7 @@ async function getDiskSpace() {
             const gridColumns = storageData.length > 3 ? 4 : 3;
 
             htmlStorageTabs += `
-                <div class="gap-3 grid grid-cols-2 md:grid-cols-3 storage-pane transition-opacity duration-300 opacity-100 ${isActive ? 'opacity-100' : 'hidden opacity-0'}"
+                <div class="gap-3 grid grid-cols-2 md:grid-cols-${gridColumns} storage-pane transition-opacity duration-300 opacity-100 ${isActive ? 'opacity-100' : 'hidden opacity-0'}"
                         id="pane-${serverIp}">
                         ${storages}
                 </div>
@@ -615,7 +613,6 @@ async function getDiskSpace() {
 
     } catch (err) {
         console.error(err.message);
-        Toast.error('Unable to load disk space');
     }
 }
 
@@ -757,27 +754,27 @@ function renderIncidentDetailByCategory(data, state) {
                 }
             },
             source_id: {
-                title: 'Source ID',
+                title: i18n.sourceId,
                 thClass: 'text-center',
                 render: (value) => {
                     return `<span class="w-full inline-block text-center font-semibold text-blue-500 dark:text-blue-300">${value}</span>`
                 }
             },
             incidentid: {
-                title: 'Incident ID',
+                title: i18n.incidentId,
                 thClass: 'text-center',
                 render: (value) => {
                     return `<span class="inline-block w-full font-semibold text-center">${value}</span>`;
                 }
             },
             server_ip: {
-                title: 'Server IP'
+                title: i18n.serverIp
             },
             incident_title: {
-                title: 'Incident title'
+                title: i18n.incidentTitle
             },
             error_message: {
-                title: 'Error message',
+                title: i18n.errorMessage,
                 render: (value, item) => {
                     const text = value || '';
                     const shortText =
@@ -798,7 +795,7 @@ function renderIncidentDetailByCategory(data, state) {
                                 data-action="show-error-message"
                                 data-incident-id="${item.incidentid}"
                             >
-                                View detail
+                                ${i18n.viewDetail}
                             </button>
                         `
                             : ''
@@ -808,34 +805,49 @@ function renderIncidentDetailByCategory(data, state) {
                 }
             },
             incident_level: {
-                title: 'Severity',
+                title: i18n.severity,
                 thClass: 'text-center',
                 tdClass: 'text-center',
                 render: (value) => {
                     const severity = String(value || '').toLowerCase();
 
                     const colorMap = {
-                        critical: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-                        high: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400',
-                        warning: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-                        medium: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-                        low: 'bg-gray-100 dark:bg-gray-500/30 text-gray-800 dark:text-gray-400 border-gray-300 dark:border-gray-500/40'
+                        critical: {
+                            text: i18n.critical,
+                            class: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400'
+                        },
+                        high: {
+                            text: i18n.high,
+                            class: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400'
+                        },
+                        warning: {
+                            text: i18n.warning,
+                            class: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
+                        },
+                        medium: {
+                            text: i18n.medium,
+                            class: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
+                        },
+                        low: {
+                            text: i18n.low,
+                            class: 'bg-gray-100 dark:bg-gray-500/30 text-gray-800 dark:text-gray-400 border-gray-300 dark:border-gray-500/40'
+                        }
                     };
 
                     return `
                         <span class=" inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold
-                            ${colorMap[severity] || 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'}
+                            ${colorMap[severity]?.class || 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'}
                         ">
-                            ${value}
+                            ${colorMap[severity]?.text}
                         </span>
                     `;
                 }
             },
             system_name: {
-                title: 'System name'
+                title: i18n.systemName
             },
             incident_group: {
-                title: "Incident group"
+                title: i18n.incidentGroup
             }
         };
     } else {
@@ -848,13 +860,13 @@ function renderIncidentDetailByCategory(data, state) {
                 }
             },
             site: {
-                title: 'Site',
+                title: i18n.site,
             },
             server_ip: {
-                title: 'Sever IP'
+                title: i18n.serverIp
             },
             database_name: {
-                title: 'Database name'
+                title: i18n.databaseName
             },
             id: {
                 title: 'ID',
@@ -865,16 +877,16 @@ function renderIncidentDetailByCategory(data, state) {
                 }
             },
             message: {
-                title: 'Message'
+                title: i18n.message
             },
             bkserver_path: {
-                title: 'Backup Sever Path'
+                title: i18n.backupServerPath
             },
             status: {
-                title: 'Status'
+                title: i18n.status
             },
             created_time: {
-                title: 'Created at'
+                title: i18n.createdAt
             }
         };
     }
@@ -932,7 +944,7 @@ function renderIncidentDetailByCategory(data, state) {
 
 async function getIncidentDetailByKpi() {
     try {
-        const params = buildApiParams(STEP.INCIDENT_DETAIL, { Dept: dept });
+        const params = buildApiParams(STEP.INCIDENT_DETAIL, { Dept: dept, Language: String(currentLanguage) ?? null });
         const result = await ApiClient.post(API_ENDPOINT, params);
         let data = parseApiData(result, []);
 
@@ -1133,7 +1145,7 @@ function renderFilterBars(hasCategory = false) {
                 })
                 .join('');
 
-            sevContainer.innerHTML = `<span class="font-mono text-[10px] text-slate-600 dark:text-slate-500 uppercase font-semibold">Filter Severity:</span>${sevButtons}`;
+            sevContainer.innerHTML = `<span class="font-mono text-[10px] text-slate-600 dark:text-slate-500 uppercase font-semibold">${i18n.filterBySeverity}:</span>${sevButtons}`;
         }
     }
 
@@ -1176,22 +1188,22 @@ function renderGroupSeverityBadge(criticalCount, highCount, mediumCount, lowCoun
     const severities = [
         {
             count: Number(criticalCount),
-            label: 'CRIT',
+            label: i18n?.critical.toUpperCase(),
             color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-300 dark:border-red-500/40'
         },
         {
             count: Number(highCount),
-            label: 'HIGH',
+            label: i18n?.high.toUpperCase(),
             color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 border-orange-300 dark:border-orange-500/40'
         },
         {
             count: Number(mediumCount),
-            label: 'MED',
+            label: i18n?.medium.toUpperCase(),
             color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 border-blue-300 dark:border-blue-500/40'
         },
         {
             count: Number(lowCount),
-            label: 'LOW',
+            label: i18n?.low.toUpperCase(),
             color: 'bg-gray-100 dark:bg-gray-500/30 text-gray-800 dark:text-gray-400 border-gray-300 dark:border-gray-500/40'
         }
     ];
@@ -1271,7 +1283,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
                                         </span>
 
                                         <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">
-                                            Error ${index + 1}
+                                            ${i18n.error} ${index + 1}
                                         </span>
                                     </div>
 
@@ -1279,7 +1291,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
 
                                     <div class="flex items-center gap-1.5">
                                         <span class="font-mono text-[10px] uppercase text-slate-500">
-                                            Source ID:
+                                            ${i18n.sourceId}:
                                         </span>
 
                                         <span class="font-mono text-[11px] font-semibold text-slate-800 dark:text-slate-200">
@@ -1289,7 +1301,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
 
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <span class="font-mono text-[10px] uppercase text-slate-500">
-                                            Incident Type:
+                                            ${i18n.incidentType}:
                                         </span>
 
                                         <span
@@ -1302,7 +1314,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
 
                                     <div class="flex items-center gap-1.5">
                                         <span class="font-mono text-[10px] uppercase text-slate-500">
-                                            Server IP:
+                                            ${i18n.serverIp}:
                                         </span>
 
                                         <span class="font-mono text-[11px] font-semibold text-slate-800 dark:text-slate-200">
@@ -1312,7 +1324,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
 
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <span class="font-mono text-[10px] uppercase text-slate-500">
-                                            System:
+                                            ${i18n.systemName}:
                                         </span>
 
                                         <span
@@ -1332,7 +1344,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
                                 >
                                     ${renderIcon('content_copy', 'w-[15px] h-[15px] icon')}
                                     <span class="font-mono text-[10px]">
-                                        Copy
+                                        ${i18n.copy}
                                     </span>
                                 </button>
                             </div>
@@ -1353,7 +1365,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
                                                 class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline
                                                 "
                                             >
-                                                ${isExpandedMessage ? 'Show less' : 'View detail'}
+                                                ${isExpandedMessage ? i18n.showLess : i18n.viewDetail}
                                             </button>
                                         `
                                         : ''
@@ -1377,7 +1389,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
                             ${renderIcon(isExpanded ? 'expand_less': 'expand_more', 'w-[18px] h-[18px]')}
 
                             <span>
-                                ${isExpanded ? 'Collapse error list' : `Show ${hiddenCount} more errors`}
+                                ${isExpanded ? i18n.collapseErrorList : i18n.showMoreErrors.replace('{0}', hiddenCount)}
                             </span>
                         </button>
                     </div>
@@ -1472,8 +1484,8 @@ function renderIncidentDirectory(data, state) {
         root.innerHTML = `
             <div class="rounded-xl bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-12 text-center flex flex-col items-center justify-center gap-2">
                 ${renderIcon('search_off', 'w-[36px] h-[36px] text-slate-600 dark:text-slate-500')}
-                <div class="text-[15px] font-semibold text-slate-700 dark:text-slate-300">No incident diagnostic matches found</div>
-                <div class="text-[12px] font-mono text-slate-600 dark:text-slate-500">Try adjusting your category tabs, severity filter, or search query.</div>
+                <div class="text-[15px] font-semibold text-slate-700 dark:text-slate-300">${i18n.noIncidentDiagnostic}</div>
+                <div class="text-[12px] font-mono text-slate-600 dark:text-slate-500">${i18n.tryAdjustCategoryTabs}</div>
                 <!-- <button data-action="reset-filters" class="mt-3 px-3 py-1.5 rounded bg-blue-600 dark:bg-blue-600 hover:bg-blue-500 dark:hover:bg-blue-500 text-white dark:text-white font-mono text-[11px] transition-colors">
                     Reset Filters
                 </button> -->
@@ -1511,7 +1523,7 @@ function renderIncidentDirectory(data, state) {
                     </div>
                     <div class="flex items-center gap-4 shrink-0">
                         <span class="px-2.5 py-1 rounded bg-slate-50 dark:bg-slate-950 ${isGroupExpanded ? 'text-blue-700 dark:text-blue-400 font-bold' : 'text-slate-600 dark:text-slate-400 font-medium'} font-mono text-[12px] border border-slate-200 dark:border-slate-800">
-                            ${incidentsToRender.length} Incidents
+                            ${i18n.incident}: ${incidentsToRender.length}
                         </span>
                     </div>
                 </button>
@@ -1521,7 +1533,7 @@ function renderIncidentDirectory(data, state) {
                     ${incidentsToRender.length === 0
                     ? `
                             <div class="p-4 text-center font-mono text-[12px] text-slate-600 dark:text-slate-500">
-                                No incidents match severity '${appState?.selectedSeverities?.toString()}' in this group.
+                                ${i18n?.noIncidentsMatchSeverity?.replace('{0}', appState?.selectedSeverities?.toString())}
                             </div>
                             `
                     : incidentsToRender
@@ -1543,14 +1555,14 @@ function renderIncidentDirectory(data, state) {
                                                         <span class="px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold ${renderSeverityClass(incident.incident_level)}">${incident.incident_level}</span>
                                                     </div>
                                                     <div class="flex items-center gap-2 text-slate-600 dark:text-slate-500 font-mono text-[11px] mt-0.5 flex-wrap">
-                                                        <span class="text-blue-700 dark:text-blue-400 font-medium">Dept: [${incident?.department}]</span>
+                                                        <span class="text-blue-700 dark:text-blue-400 font-medium">${i18n.department}: [${incident?.department}]</span>
                                                         <span>•</span>
-                                                        <span>[Incident ID: ${incident?.incidentid}]</span>
+                                                        <span>[${i18n.incidentId}: ${incident?.incidentid}]</span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="flex items-center gap-2.5 shrink-0">
-                                                <span class="px-2 py-0.5 rounded ${renderIncidentStatusClass(incident?.status)}">Status: ${incident?.status}</span>
+                                                <span class="px-2 py-0.5 rounded ${renderIncidentStatusClass(incident?.status)}">${i18n.status}: ${incident?.status}</span>
                                             </div>
                                         </button>
 
@@ -1558,27 +1570,13 @@ function renderIncidentDirectory(data, state) {
                                         <div class="lvl2-content p-4 space-y-3 bg-slate-50/80 dark:bg-slate-950/80 border-t border-slate-200 dark:border-slate-800 ${isIncidentExpanded ? '' : 'hidden'}">
                                             <div class="grid grid-cols-1 gap-4">
                                                 <div class="gap-3 grid grid-cols-1 md:grid-cols-2">
-                                                    <!-- Proposed Action Plan (Giải pháp đề xuất) -->
-                                                    <div class="md:col-span-1 p-3.5 bg-white dark:bg-[#0d1626] rounded-xl border border-emerald-300 dark:border-emerald-500/20 shadow-sm">
-                                                        <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 mb-1.5">
-                                                            ${renderIcon('lightbulb', 'w-[22px] h-[22px]')}
-                                                            <span class="font-mono text-xs font-bold uppercase tracking-wider">Action Plan</span>
-                                                        </div>
-                                                        <p class="text-sm text-slate-700 px-3 dark:text-slate-200 leading-relaxed font-sans">
-                                                                ${incident?.recommendation?.replace(/\n/g, '<br>')}
-                                                        </p>
-                                                        <div class="mt-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
-                                                            <span>Auto-generated action plan</span>
-                                                        </div>
-                                                    </div>
-
                                                     <!-- Root Cause -->
                                                     <div class="md:col-span-1 p-3.5 bg-white dark:bg-[#0d1626] rounded-xl border border-rose-300 dark:border-rose-500/20 shadow-sm">
                                                         <div class="copy-wrapper group/line">
                                                             <div class="flex items-center justify-between gap-2 text-rose-700 dark:text-rose-400 mb-1.5">
                                                                 <div class="flex items-center gap-2">
                                                                     ${renderIcon('report_problem', 'w-[22px] h-[22px]')}
-                                                                    <span class="font-mono text-xs font-bold uppercase tracking-wider">Root Cause</span>
+                                                                    <span class="font-mono text-xs font-bold uppercase tracking-wider">${i18n.rootCause}</span>
                                                                 </div>
                                                                 <button class="copy-btn opacity-0 group-hover/line:opacity-100 text-slate-600 dark:text-slate-400 hover:cursor-pointer transition-opacity px-3 py-1" data-action="copy">
                                                                     ${renderIcon('content_copy', 'w-[16px] h-[16px] icon')}
@@ -1587,7 +1585,21 @@ function renderIncidentDirectory(data, state) {
                                                             <p class="text-sm text-slate-700 px-3 dark:text-slate-200 leading-relaxed font-sans copy-message">${(incident?.rootcause?.replace(/\n/g, '<br>'))}</p>
                                                         </div>
                                                         <div class="mt-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
-                                                            <span>Auto-generated root cause</span>
+                                                            <span>${i18n.autoGeneratedRootCause}</span>
+                                                        </div>
+                                                    </div>
+
+                                                     <!-- Proposed Action Plan (Giải pháp đề xuất) -->
+                                                    <div class="md:col-span-1 p-3.5 bg-white dark:bg-[#0d1626] rounded-xl border border-emerald-300 dark:border-emerald-500/20 shadow-sm">
+                                                        <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 mb-1.5">
+                                                            ${renderIcon('lightbulb', 'w-[22px] h-[22px]')}
+                                                            <span class="font-mono text-xs font-bold uppercase tracking-wider">${i18n.actionPlan}</span>
+                                                        </div>
+                                                        <p class="text-sm text-slate-700 px-3 dark:text-slate-200 leading-relaxed font-sans">
+                                                                ${incident?.recommendation?.replace(/\n/g, '<br>')}
+                                                        </p>
+                                                        <div class="mt-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                                                            <span>${i18n.autoGeneratedActionPlan}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1598,7 +1610,7 @@ function renderIncidentDirectory(data, state) {
                                                         <div class="flex items-center justify-between gap-2 text-rose-700 dark:text-rose-400 mb-1.5">
                                                             <div class="flex items-center gap-2">
                                                                 ${renderIcon('error', 'w-[22px] h-[22px]')}
-                                                                <span class="font-mono text-xs font-bold uppercase tracking-wider">Error Message</span>
+                                                                <span class="font-mono text-xs font-bold uppercase tracking-wider">${i18n.errorMessage}</span>
                                                             </div>
                                                             <!--<button class="copy-btn opacity-0 group-hover/line:opacity-100 text-slate-600 dark:text-slate-400 hover:cursor-pointer transition-opacity px-3" data-action="copy">
                                                                 ${renderIcon('content_copy', 'w-[16px] h-[16px] icon')}
@@ -1613,25 +1625,25 @@ function renderIncidentDirectory(data, state) {
 
                                             <div class="p-4 bg-slate-100 dark:bg-[#0a1220] rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-end justify-between gap-4">
                                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
-                                                    <!-- Assignee / Handler (Người xử lý) -->
+                                                    <!-- Assignee / Handler -->
                                                     <div>
                                                         <label class="block text-sm font-mono text-slate-700 dark:text-slate-300 font-medium mb-1.5 flex items-center gap-1.5">
                                                             ${renderIcon('person', 'w-[22px] h-[22px]')}
-                                                            <span>Handler</span>
+                                                            <span>${i18n.owner}</span>
                                                         </label>
                                                         <input class="w-full bg-white dark:bg-[#060b14] border border-slate-300 dark:border-slate-700 font-sans text-sm px-3 py-2 rounded-lg outline-none focus:border-cyan-300 dark:focus:border-cyan-400 disabled:bg-gray-100" type="text" id="handler-${incident.incidentid}" value="${!incident.uid ? currentUser.employeeCode : incident.uid}" />
                                                     </div>
 
-                                                    <!-- Processing Status (Trạng thái xử lý) -->
+                                                    <!-- Processing Status -->
                                                     <div>
                                                         <label class="block text-sm font-mono text-slate-700 dark:text-slate-300 font-medium mb-1.5 flex items-center gap-1.5">
                                                             ${renderIcon('check_list_rtl', 'w-[22px] h-[22px] shrink-0')}
-                                                            <span>Status</span>
+                                                            <span>${i18n.status}</span>
                                                         </label>
                                                         <select class="w-full bg-white dark:bg-[#060b14] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-sans text-sm px-3 py-2 rounded-lg outline-none focus:border-cyan-300 dark:focus:border-cyan-400" id="status-${incident.incidentid}">
                                                             <option value="">Select status</option>
-                                                            <option value="Doing" ${incident?.status?.toUpperCase() === 'DOING' ? 'selected' : ''}>Doing</option>
-                                                            <option value="Done" ${incident?.status?.toUpperCase() === 'DONE' ? 'selected' : ''}>Done</option>
+                                                            <option value="Doing" ${incident?.status?.toUpperCase() === 'DOING' ? 'selected' : ''}>${i18n.doing}</option>
+                                                            <option value="Done" ${incident?.status?.toUpperCase() === 'DONE' ? 'selected' : ''}>${i18n.done}</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -1639,7 +1651,7 @@ function renderIncidentDirectory(data, state) {
                                                 <!-- Confirmation Button (Nút xác nhận) -->
                                                 <button class="px-5 py-2 rounded-md bg-emerald-500 dark:bg-emerald-500 hover:bg-emerald-400 dark:hover:bg-emerald-400 text-slate-700 dark:text-[#040810] font-sans font-semibold text-sm transition-all shrink-0 shadow-lg shadow-emerald-200/30 dark:shadow-emerald-500/20 flex items-center justify-center gap-1.5 hover:scale-[1.02]" data-action="confirm-incident" data-incident-id="${incident.incidentid}">
                                                     ${renderIcon('check_circle', 'w-[18px] h-[18px]')}
-                                                    <span>Confirm</span>
+                                                    <span>${i18n.confirm}</span>
                                                 </button>
                                             </div>
                                         </div>
@@ -1751,7 +1763,7 @@ function handleSwitchStorageSever(tab) {
     if (!serverKey) return;
 
     const server = storageServers.find(item => item.server_ip === serverKey.replace(/_/g, '.'));
-   /* console.log(server)*/
+    console.log(server)
 
     // 1. Update Bootstrap Tabs styling
     const tabButtons = document.querySelectorAll('.storage-server-tab');
@@ -1780,7 +1792,7 @@ function handleSwitchStorageSever(tab) {
 
     if (nameEl) nameEl.innerText = server.server_name;
     if (ipEl) ipEl.innerText = '[' + server.server_ip + ']';
-    if (multipathEl) multipathEl.innerText = 'SAN DISK: ' + server.count + ' DISKS';
+    if (multipathEl) multipathEl.innerText =  server.count;
 
     // 3. Switch Disk Storage Panes with smooth fade transition
     const panes = document.querySelectorAll('.storage-pane');
@@ -1898,7 +1910,8 @@ async function handleConfirmIncident(btn) {
             "InputStr": `\{ "IncidentID": "${incidentId}", "Status": "${status}", "UID": "${handler}"\ } `
         }
 
-        const result = await ApiClient.post('https://QMSAIPortal.quantacn.com/qmhapiportal/api/APIPortal/execute', params);
+        //const result = await ApiClient.post('https://QMSAIPortal.quantacn.com/qmhapiportal/api/APIPortal/execute', params); // Dori update API(20261127)
+        const result = await ApiClient.post('https://QMHQCIAIAPI.quantacn.com/qmhapiportal/api/proxy/execute', params); // Dori update API(20261127)
 
         if (result.success) {
             Toast.success('Incident status updated successfully.', { position: 'top-center' });
@@ -1910,7 +1923,6 @@ async function handleConfirmIncident(btn) {
         }
     } catch (err) {
         console.error(err.message)
-        Toast.error('Unable to confirm incident');
     }
 }
 
@@ -2023,9 +2035,9 @@ function handleShowErrorMessageModal(incident) {
             >
                 <h3
                     id="error-message-modal-title"
-                    class="text-lg font-semibold"
+                    class="text-lg font-semibold capitalize"
                 >
-                    Incident Details
+                    ${i18n.incidentDetails}
                 </h3>
 
                 <button
@@ -2054,7 +2066,7 @@ function handleShowErrorMessageModal(incident) {
                             dark:text-slate-400
                         "
                     >
-                        Incident
+                        ${i18n.incident}
                     </h4>
 
                     <div
@@ -2078,31 +2090,7 @@ function handleShowErrorMessageModal(incident) {
                                 dark:text-slate-400
                             "
                         >
-                            Action Plan
-                        </h4>
-
-                        <div
-                            class="
-                                min-h-[100px]
-                                whitespace-pre-wrap break-words
-                                rounded-lg border
-                                border-blue-200 dark:border-blue-900
-                                bg-blue-50 dark:bg-blue-950/30
-                                px-4 py-3 text-sm
-                                text-blue-900 dark:text-blue-200
-                            "
-                        >${StringUtils.escapeHtml(actionPlan)}</div>
-                    </section>
-
-                    <section>
-                        <h4
-                            class="
-                                mb-2 text-xs font-semibold uppercase
-                                tracking-wide text-slate-500
-                                dark:text-slate-400
-                            "
-                        >
-                            Root Cause
+                            ${i18n.rootCause}
                         </h4>
 
                         <div
@@ -2117,6 +2105,29 @@ function handleShowErrorMessageModal(incident) {
                             "
                         >${StringUtils.escapeHtml(rootCause)}</div>
                     </section>
+                     <section>
+                        <h4
+                            class="
+                                mb-2 text-xs font-semibold uppercase
+                                tracking-wide text-slate-500
+                                dark:text-slate-400
+                            "
+                        >
+                            ${i18n.actionPlan}
+                        </h4>
+
+                        <div
+                            class="
+                                min-h-[100px]
+                                whitespace-pre-wrap break-words
+                                rounded-lg border
+                                border-blue-200 dark:border-blue-900
+                                bg-blue-50 dark:bg-blue-950/30
+                                px-4 py-3 text-sm
+                                text-blue-900 dark:text-blue-200
+                            "
+                        >${StringUtils.escapeHtml(actionPlan)}</div>
+                    </section>
                 </div>
                 <section>
                     <h4
@@ -2126,7 +2137,7 @@ function handleShowErrorMessageModal(incident) {
                             dark:text-slate-400
                         "
                     >
-                        Error Message
+                        ${i18n.errorMessage}
                     </h4>
 
                     <pre
@@ -2306,7 +2317,4 @@ document.addEventListener('DOMContentLoaded', async function () {
             }
         }
     });
-
-    //const result = await ApiClient.get('api/dba/alwayson');
-    //console.log(result);
 });

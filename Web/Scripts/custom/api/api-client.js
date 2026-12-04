@@ -80,7 +80,7 @@ const ApiClient = {
 
     getAntiForgeryToken() {
         return (
-            document.querySelector('meta[name="csrf-formtoken"]')?.content ||
+            document.querySelector('meta[name="csrf-form-token"]')?.content ||
             document.querySelector(
                 'input[name="__RequestVerificationToken"]'
             )?.value ||

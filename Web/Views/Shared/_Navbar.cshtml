@@ -2,6 +2,23 @@
 
 @{
     var user = CurrentUser.Info;
+
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+
+    var langMap = new Dictionary<string, string>
+    {
+        { "en-US", "English" },
+        { "zh-CN", "中文" },
+        { "vi-VN", "Tiếng Việt" }
+    };
+
+    string currentLangText;
+
+    if (!langMap.TryGetValue(currentLang, out currentLangText))
+    {
+        currentLang = "zh-CN";
+        currentLangText = "中文";
+    }
 }
 
 <!-- ==================== TOP NAVIGATION BAR ==================== -->
@@ -62,6 +79,147 @@
 
     <!-- Right: User Profile & Dropdown -->
     <div class="flex items-center gap-2">
+        <!-- Language Dropdown -->
+        <div class="relative">
+            <button class="flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-[#0e1726]
+                   px-2 py-1.5 rounded-lg transition-colors"
+                    id="language-menu-btn"
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+
+                <div class="flex justify-center items-center
+                    bg-slate-100 dark:bg-[#0e1726]
+                    rounded-lg w-8 h-8
+                    text-slate-600 dark:text-slate-300">
+
+                    @Html.Icon(
+                        "translate",
+                        "w-[18px] h-[18px] shrink-0"
+                    )
+                </div>
+
+                <span class="lg:inline font-semibold
+                     text-slate-700 dark:text-slate-200 text-xs">
+                    @currentLangText
+                </span>
+
+                <span id="language-menu-arrow"
+                      class="flex items-center transition-transform duration-200">
+
+                    @Html.Icon(
+                        "keyboard_arrow_down",
+                        "w-[14px] h-[14px] text-slate-500 dark:text-slate-400 shrink-0"
+                    )
+                </span>
+            </button>
+
+            <!-- Language Dropdown Menu -->
+            <div class="hidden right-0 z-50 absolute
+                bg-white dark:bg-[#0a1220]
+                shadow-2xl shadow-black/10 dark:shadow-black/30
+                mt-2 p-2 rounded-xl w-52
+                border border-slate-200 dark:border-slate-800"
+                 id="language-dropdown">
+
+                <div class="space-y-0.5">
+
+                    <!-- English -->
+                    <a href="Language/Change?lang=en-US"
+                       class="flex items-center justify-between gap-2.5
+                      px-3 py-2 rounded-lg text-xs transition-colors
+                      @(currentLang == "en-US"
+                          ? "bg-blue-50 dark:bg-cyan-500/10 text-blue-700 dark:text-cyan-300"
+                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#121c2d] hover:text-slate-900 dark:hover:text-white")">
+
+                        <span class="flex items-center  gap-2.5 whitespace-nowrap">
+                            <span class="flex justify-center items-center
+                                 bg-slate-100 dark:bg-[#0e1726]
+                                 border border-slate-200 dark:border-slate-700
+                                 rounded-full w-6 h-6
+                                 font-mono font-bold text-[10px]">
+                                EN
+                            </span>
+
+                            <span class="font-medium">English</span>
+                        </span>
+
+                        @if (currentLang == "en-US")
+                        {
+                            @Html.Icon(
+                                "check",
+                                "w-[16px] h-[16px] shrink-0"
+                            )
+                        }
+                    </a>
+
+                    <!-- Chinese -->
+                    <a href="Language/Change?lang=zh-CN"
+                       class="flex items-center justify-between gap-2.5
+                      px-3 py-2 rounded-lg text-xs transition-colors
+                      @(currentLang == "zh-CN"
+                          ? "bg-blue-50 dark:bg-cyan-500/10 text-blue-700 dark:text-cyan-300"
+                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#121c2d] hover:text-slate-900 dark:hover:text-white")">
+
+                        <span class="flex items-center gap-2.5 whitespace-nowrap">
+                            <span class="flex justify-center items-center
+                                 bg-slate-100 dark:bg-[#0e1726]
+                                 border border-slate-200 dark:border-slate-700
+                                 rounded-full w-6 h-6
+                                 font-mono font-bold text-[10px]">
+                                CN
+                            </span>
+
+                            <span class="flex flex-col">
+                                <span class="font-medium">中文</span>
+                                @*<span class="text-[10px] opacity-70">
+                                    Zhōngwén
+                                </span>*@
+                            </span>
+                        </span>
+
+                        @if (currentLang == "zh-CN")
+                        {
+                            @Html.Icon(
+                                "check",
+                                "w-[16px] h-[16px] shrink-0"
+                            )
+                        }
+                    </a>
+
+                    <!-- Vietnamese -->
+                    <a href="Language/Change?lang=vi-VN"
+                       class="flex items-center justify-between gap-2.5
+                      px-3 py-2 rounded-lg text-xs transition-colors
+                      @(currentLang == "vi-VN"
+                          ? "bg-blue-50 dark:bg-cyan-500/10 text-blue-700 dark:text-cyan-300"
+                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#121c2d] hover:text-slate-900 dark:hover:text-white")">
+
+                        <span class="flex items-center gap-2.5 whitespace-nowrap">
+                            <span class="flex justify-center items-center
+                                 bg-slate-100 dark:bg-[#0e1726]
+                                 border border-slate-200 dark:border-slate-700
+                                 rounded-full w-6 h-6
+                                 font-mono font-bold text-[10px]">
+                                VN
+                            </span>
+
+                            <span class="font-medium">Tiếng Việt</span>
+                        </span>
+
+                        @if (currentLang == "vi-VN")
+                        {
+                            @Html.Icon(
+                                "check",
+                                "w-[16px] h-[16px] shrink-0"
+                            )
+                        }
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
         <button id="themeToggle"
                 class="px-3 py-2 rounded bg-gray-200 dark:bg-gray-700 text-slate-800 dark:text-white flex items-center">
             @*@Html.Icon("person", "w-[20px] h-[20px] shrink-0")*@
@@ -115,7 +273,7 @@
                        href="#"
                        onclick="openProfileModal(); return false;">
                         @Html.Icon("badge", "w-[16px] h-[16px] shrink-0")
-                        <span>Account information</span>
+                        <span>@Language.AccountInformation</span>
                     </a>
                 </div>
 
@@ -125,7 +283,7 @@
                         <button class="flex items-center gap-2.5 hover:bg-rose-50 dark:hover:bg-rose-500/10 px-3 py-2 rounded-lg w-full font-medium text-rose-600 dark:text-rose-400 text-xs transition-colors"
                                 onclick="openLogoutModal()">
                             @Html.Icon("logout", "w-[16px] h-[16px] shrink-0")
-                            <span>Log out</span>
+                            <span>@Language.LogOut</span>
                         </button>
                     </div>
                 }
@@ -177,22 +335,22 @@
 
             <div class="grid grid-cols-2 gap-3 text-xs font-mono">
                 <div class="p-3 bg-slate-50 dark:bg-[#0a1220] rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">ID Card</span>
+                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">@Language.EmployeeId</span>
                     <span class="text-slate-900 dark:text-white font-bold text-sm mt-0.5 block">@user.EmployeeCode</span>
                 </div>
 
                 <div class="p-3 bg-slate-50 dark:bg-[#0a1220] rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">Shift</span>
-                    <span class="text-cyan-700 dark:text-cyan-300 font-bold text-sm mt-0.5 block">Shift: Day (08:00 - 17:00)</span>
+                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">@Language.Shift</span>
+                    <span class="text-cyan-700 dark:text-cyan-300 font-bold text-sm mt-0.5 block">Day (08:00 - 17:00)</span>
                 </div>
 
                 <div class="p-3 bg-slate-50 dark:bg-[#0a1220] rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">Phone number</span>
+                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">@Language.PhoneNumber</span>
                     <span class="text-slate-900 dark:text-white font-bold mt-0.5 block">--</span>
                 </div>
 
                 <div class="p-3 bg-slate-50 dark:bg-[#0a1220] rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">Role</span>
+                    <span class="text-slate-500 dark:text-slate-400 block text-[11px]">@Language.Role</span>
                     <span class="text-rose-600 dark:text-rose-400 font-bold mt-0.5 block">@user.Role</span>
                 </div>
             </div>
@@ -201,7 +359,7 @@
         <div class="p-3 bg-slate-50 dark:bg-[#0a1220] border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-end gap-2.5 font-mono text-xs">
             <button class="px-4 py-2 rounded-lg bg-slate-200 dark:bg-[#142033] hover:bg-slate-300 dark:hover:bg-[#1c2e47] text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors font-sans text-xs font-medium"
                     onclick="closeProfileModal()">
-                Close
+                @Language.Close
             </button>
         </div>
     </div>
@@ -214,7 +372,7 @@
         <div class="p-4 bg-slate-50 dark:bg-[#0e1726] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div>
-                    <h3 class="font-sans font-bold text-base text-slate-900 dark:text-white">Logout</h3>
+                    <h3 class="font-sans font-bold text-base text-slate-900 dark:text-white">@Language.LogOut</h3>
                 </div>
             </div>
 
@@ -226,14 +384,14 @@
 
         <div class="p-5 space-y-3">
             <p class="text-base text-slate-700 dark:text-slate-200 leading-relaxed font-sans">
-                Are you sure you want to sign out of account @user.EmployeeCode?
+                @Language.ConfirmSignOut
             </p>
         </div>
 
         <div class="p-3 bg-slate-50 dark:bg-[#0a1220] border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-end gap-2.5 font-mono text-xs">
             <button class="px-4 py-2 rounded-lg bg-slate-200 dark:bg-[#142033] hover:bg-slate-300 dark:hover:bg-[#1c2e47] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors font-sans text-xs font-medium"
                     onclick="closeLogoutModal()">
-                Cancel
+                @Language.Cancel
             </button>
 
             @using (Html.BeginForm("Logout", "Auth", FormMethod.Post))
@@ -242,7 +400,7 @@
 
                 <button class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-sans text-xs font-bold transition-all shadow-lg shadow-rose-600/30 flex items-center gap-1.5">
                     @Html.Icon("logout", "w-[14px] h-[14px] shrink-0")
-                    <span>Log out</span>
+                    <span>@Language.LogOut</span>
                 </button>
             }
         </div>
@@ -250,6 +408,8 @@
 </div>
 
 <script>
+    const currentLanguage = '@System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName';
+
     let dept = window.localStorage.getItem('dpa-dept') || 'FATP';
 
     function lockScroll() {
@@ -392,6 +552,10 @@
         if (userBtn && userDropdown) {
             userBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
+
+                // Đóng language dropdown trước.
+                closeLanguageDropdown();
+
                 userDropdown.classList.toggle('hidden');
             });
 
@@ -426,5 +590,59 @@
                 closeLogoutModal();
             }
         });
+
+
+
+        // Language dropdown.
+        const languageBtn =
+            document.getElementById('language-menu-btn');
+
+        const languageDropdown =
+            document.getElementById('language-dropdown');
+
+        const languageArrow =
+            document.getElementById('language-menu-arrow');
+
+        function closeLanguageDropdown() {
+            if (!languageBtn || !languageDropdown) return;
+
+            languageDropdown.classList.add('hidden');
+            languageArrow?.classList.remove('rotate-180');
+
+            languageBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (languageBtn && languageDropdown) {
+            languageBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                // Đóng user dropdown khi mở language dropdown.
+                userDropdown?.classList.add('hidden');
+
+                const isOpening =
+                    languageDropdown.classList.contains('hidden');
+
+                languageDropdown.classList.toggle('hidden');
+
+                languageArrow?.classList.toggle(
+                    'rotate-180',
+                    isOpening
+                );
+
+                languageBtn.setAttribute(
+                    'aria-expanded',
+                    isOpening ? 'true' : 'false'
+                );
+            });
+
+            document.addEventListener('click', function (e) {
+                if (
+                    !languageDropdown.contains(e.target) &&
+                    !languageBtn.contains(e.target)
+                ) {
+                    closeLanguageDropdown();
+                }
+            });
+        }
     });
 </script>

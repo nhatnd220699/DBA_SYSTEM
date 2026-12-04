@@ -1,0 +1,417 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountInformation" xml:space="preserve">
+    <value>Thông tin tài khoản</value>
+  </data>
+  <data name="ActionPlan" xml:space="preserve">
+    <value>Kế hoạch hành động</value>
+  </data>
+  <data name="AlwaysOnAGHealth" xml:space="preserve">
+    <value>Tình trạng nhóm Always On</value>
+  </data>
+  <data name="Analyzed" xml:space="preserve">
+    <value>Đã phân tích</value>
+  </data>
+  <data name="AutoFailover" xml:space="preserve">
+    <value>Tự động chuyển đổi dự phòng</value>
+  </data>
+  <data name="AutoGeneratedActionPlan" xml:space="preserve">
+    <value>Kế hoạch hành động do AI tạ</value>
+  </data>
+  <data name="AutoGeneratedRootCause" xml:space="preserve">
+    <value>Nguyên nhân gốc rễ do AI tạo</value>
+  </data>
+  <data name="Backup" xml:space="preserve">
+    <value>Sao lưu</value>
+  </data>
+  <data name="BackupServerPath" xml:space="preserve">
+    <value>Đường dẫn sao lưu trên máy chủ</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="CollapseAll" xml:space="preserve">
+    <value>Thu gọn tất cả</value>
+  </data>
+  <data name="CollapseErrorList" xml:space="preserve">
+    <value>Thu gọn danh sách lỗi</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Xác nhận</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Đã sao chép</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="CreatedAt" xml:space="preserve">
+    <value>Thời điểm tạo</value>
+  </data>
+  <data name="Critical" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>Cơ sở dữ liệu</value>
+  </data>
+  <data name="DatabaseLock" xml:space="preserve">
+    <value>Khóa cơ sở dữ liệu</value>
+  </data>
+  <data name="DatabaseName" xml:space="preserve">
+    <value>Tên cơ sở dữ liệu</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>Phòng ban</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Đã tắt</value>
+  </data>
+  <data name="Doing" xml:space="preserve">
+    <value>Đang xử lý</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Đã hoàn thành</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Đã bật</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="ErrorDetails" xml:space="preserve">
+    <value>Chi tiết lỗi</value>
+  </data>
+  <data name="ErrorJobs" xml:space="preserve">
+    <value>Tác vụ  lỗi (Job)</value>
+  </data>
+  <data name="ErrorLogs" xml:space="preserve">
+    <value>Nhật ký lỗi</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>Thông báo lỗi</value>
+  </data>
+  <data name="ErrorsSummary" xml:space="preserve">
+    <value>Tổng hợp lỗi</value>
+  </data>
+  <data name="ExpandAll" xml:space="preserve">
+    <value>Mở rộng tất cả</value>
+  </data>
+  <data name="FilterBySeverity" xml:space="preserve">
+    <value>Lọc theo mức độ nghiêm trọng</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>Còn trống</value>
+  </data>
+  <data name="Health" xml:space="preserve">
+    <value>Tình trạng</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Cao</value>
+  </data>
+  <data name="EmployeeId" xml:space="preserve">
+    <value>Mã nhân viên</value>
+  </data>
+  <data name="Incident" xml:space="preserve">
+    <value>Sự cố</value>
+  </data>
+  <data name="IncidentDetails" xml:space="preserve">
+    <value>Chi tiết sự số</value>
+  </data>
+  <data name="IncidentGroup" xml:space="preserve">
+    <value>Nhóm sự cố</value>
+  </data>
+  <data name="IncidentId" xml:space="preserve">
+    <value>Mã sự cố</value>
+  </data>
+  <data name="IncidentTitle" xml:space="preserve">
+    <value>Tiêu đề sự cố</value>
+  </data>
+  <data name="IncidentType" xml:space="preserve">
+    <value>Loại sự cố</value>
+  </data>
+  <data name="LargeTables" xml:space="preserve">
+    <value>Bảng lớn</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Mức độ</value>
+  </data>
+  <data name="Log Rate" xml:space="preserve">
+    <value>Tốc độ gửi log</value>
+  </data>
+  <data name="LogOut" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="LogQueue" xml:space="preserve">
+    <value>Hàng đợi log</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Thấp</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Trung bình</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="NoData" xml:space="preserve">
+    <value>Không có dữ liệu</value>
+  </data>
+  <data name="NoIncidentDiagnostic" xml:space="preserve">
+    <value>Không tìm thấy kết quả chẩn đoán sự cố phù hợp.</value>
+  </data>
+  <data name="NoIncidentsMatchSeverity" xml:space="preserve">
+    <value>Không có sự cố nào có mức độ "{0}" trong nhóm này.</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Đang mở</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Người phụ trách</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="RedoQueue" xml:space="preserve">
+    <value>Hàng đợi redo</value>
+  </data>
+  <data name="RedoRate" xml:space="preserve">
+    <value>Tốc độ redo</value>
+  </data>
+  <data name="Replica" xml:space="preserve">
+    <value>Bản sao</value>
+  </data>
+  <data name="ReplicaServer" xml:space="preserve">
+    <value>Máy chủ bản sao</value>
+  </data>
+  <data name="Reserved" xml:space="preserve">
+    <value>Đã cấp phát</value>
+  </data>
+  <data name="Resolution" xml:space="preserve">
+    <value> Giải quyết sự cố</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="RootCause" xml:space="preserve">
+    <value>Nguyên nhân gốc rễ</value>
+  </data>
+  <data name="SearchByIncident" xml:space="preserve">
+    <value>Tìm kiếm theo mã sự cố...</value>
+  </data>
+  <data name="ServerIp" xml:space="preserve">
+    <value>Địa chỉ IP máy chủ</value>
+  </data>
+  <data name="ServerName" xml:space="preserve">
+    <value>Tên máy chủ</value>
+  </data>
+  <data name="Severity" xml:space="preserve">
+    <value>Mức độ nghiêm trọng</value>
+  </data>
+  <data name="Shift" xml:space="preserve">
+    <value>Ca làm việc</value>
+  </data>
+  <data name="ShowLess" xml:space="preserve">
+    <value>Thu gọn</value>
+  </data>
+  <data name="ShowMoreErrors" xml:space="preserve">
+    <value>Hiển thị thêm {0} lỗi</value>
+  </data>
+  <data name="Site" xml:space="preserve">
+    <value>Địa điểm</value>
+  </data>
+  <data name="SourceId" xml:space="preserve">
+    <value>Mã nguồn</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Storage" xml:space="preserve">
+    <value>Lưu trữ</value>
+  </data>
+  <data name="StorageUtilization" xml:space="preserve">
+    <value>Mức sử dụng lưu trữ</value>
+  </data>
+  <data name="SubErrorDetails" xml:space="preserve">
+    <value>Chọn một sự cố để xem nguyên nhân gốc rễ về mặt kỹ thuật, các bước khắc phục và thực thi điều phối bộ xử lý</value>
+  </data>
+  <data name="SyncState" xml:space="preserve">
+    <value>Trạng thái đồng bộ</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="SystemName" xml:space="preserve">
+    <value>Tên hệ thống</value>
+  </data>
+  <data name="TableName" xml:space="preserve">
+    <value>Tên bảng</value>
+  </data>
+  <data name="TotalRows" xml:space="preserve">
+    <value>Tổng số dòng</value>
+  </data>
+  <data name="TryAdjustCategoryTabs" xml:space="preserve">
+    <value>Hãy thử điều chỉnh tab danh mục, bộ lọc mức độ nghiêm trọng hoặc từ khóa tìm kiếm.</value>
+  </data>
+  <data name="Used" xml:space="preserve">
+    <value>Đã sử dụng</value>
+  </data>
+  <data name="ViewDetail" xml:space="preserve">
+    <value>Xem chi tiết</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="Disk" xml:space="preserve">
+    <value>Ổ đĩa</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="ConfirmSignOut" xml:space="preserve">
+    <value>Bạn có chắc muốn đăng xuất tài khoản không?</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>Tên đăng nhập</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="LogIn" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="LoggingIn" xml:space="preserve">
+    <value>Đang đăng nhập</value>
+  </data>
+  <data name="PoweredBy" xml:space="preserve">
+    <value>Được cung cấp bởi QMH - QMS</value>
+  </data>
+  <data name="AIDBAAgent" xml:space="preserve">
+    <value>Trợ lý DBA AI</value>
+  </data>
+  <data name="SignInWithEmployeeAccount" xml:space="preserve">
+    <value>Đăng nhập bằng tài khoản nhân viên để truy cập hệ thống.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Bình thường</value>
+  </data>
+</root>

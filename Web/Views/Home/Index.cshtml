@@ -11,7 +11,7 @@
         <div class="flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="critical_high">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">CRITICAL/HIGH</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Critical/@Language.High</span>
                 </div>
                 <div class="font-mono font-bold text-rose-600 dark:text-rose-600 text-xl md:text-3xl tracking-tight" id="kpi-high">
                     0
@@ -26,7 +26,7 @@
         <div class="flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="medium_low">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">MEDIUM/LOW</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Medium/@Language.Low</span>
                 </div>
                 <div class="font-mono font-bold text-slate-900 dark:text-slate-100 text-xl md:text-3xl tracking-tight" id="kpi-medium">
                     0
@@ -41,7 +41,7 @@
         <div class="flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">CAPACITY</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Storage</span>
                 </div>
                 <div class="font-mono font-bold text-slate-900 dark:text-slate-100 text-xl md:text-3xl tracking-tight" id="kpi-capcity">
                     0
@@ -56,7 +56,7 @@
         <div class="flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl p-5 lg:px-4 lg:py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">BACKUP</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Backup</span>
                 </div>
                 <div class="font-mono font-bold text-slate-900 dark:text-slate-100 text-xl md:text-3xl tracking-tight" id="kpi-backup">
                     0%
@@ -79,8 +79,8 @@
                             <div class="flex items-center gap-2">
                                 @*<span class="text-slate-900 dark:text-slate-100 text-base md:text-lg material-symbols-outlined">monitoring</span>*@
                                 @Html.Icon("monitoring", "w-[18px] h-[18px] md:text-lg shrink-0")
-                                <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base">
-                                    Errors Summary
+                                <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
+                                    @Language.ErrorsSummary
                                 </h2>
                             </div>
                         </div>
@@ -97,7 +97,7 @@
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">Error Logs</span>
+                                    <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">@Language.ErrorLogs</span>
                                 </div>
                             </div>
                             <div class="mt-2 flex items-center gap-2">
@@ -117,7 +117,7 @@
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex item-center gap-2">
                                     <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">
-                                        Error Jobs
+                                        @Language.ErrorJobs
                                     </span>
                                 </div>
                             </div>
@@ -138,7 +138,7 @@
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
                                     <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">
-                                        Database Lock
+                                        @Language.DatabaseLock
                                     </span>
                                 </div>
                             </div>
@@ -159,7 +159,7 @@
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
                                     <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">
-                                        Backup
+                                        @Language.Backup
                                     </span>
                                 </div>
                             </div>
@@ -180,11 +180,14 @@
                 <div class="flex justify-between items-center flex-wrap sm:flex-nowrap mb-3">
                     <div class="flex items-center gap-2">
                         @Html.Icon("table_rows", "w-[18px] h-[18px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
-                        <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base">
-                            High-Row Tables (&ge; 2.5M Rows)
+                        <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
+                            @Language.LargeTables (&ge; 2.5M)
                         </h2>
                     </div>
-                    <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs" id="table-large-badge">LARGE TABLES</span>
+                    <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
+                        <span class="uppercase">@Language.LargeTables:</span>
+                        <span id="table-large-badge"></span>
+                    </span>
                 </div>
                 <div class="rounded-lg overflow-hidden">
                     <!--bg-[#142033]-->
@@ -192,11 +195,11 @@
                         <table class="w-full font-mono text-xs text-left text-slate-800 dark:text-slate-200" id="table-large">
                             <thead class="top-0 z-10 sticky">
                                 <tr class="bg-slate-100 dark:bg-[#0a1220] text-slate-600 dark:text-slate-400 text-xs uppercase">
-                                    <th class="px-3 py-2.5">TABLE NAME</th>
-                                    <th class="px-3 py-2.5">DATABASE</th>
-                                    <th class="px-3 py-2.5">TOTAL ROWS</th>
-                                    <th class="px-3 py-2.5">LEVEL</th>
-                                    <th class="px-3 py-2.5 text-center">RESERVED</th>
+                                    <th class="px-3 py-2.5">@Language.TableName</th>
+                                    <th class="px-3 py-2.5">@Language.Database</th>
+                                    <th class="px-3 py-2.5">@Language.TotalRows</th>
+                                    <th class="px-3 py-2.5">@Language.Level</th>
+                                    <th class="px-3 py-2.5 text-center">@Language.Reserved</th>
                                 </tr>
                             </thead>
                             <tbody class="text-xs divide-y divide-slate-200 dark:divide-[#142033]/40"></tbody>
@@ -218,8 +221,8 @@
                 <div class="flex justify-between items-center mb-3">
                     <div class="flex items-center gap-2">
                         @Html.Icon("hard_drive", "w-[18px] h-[18px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
-                        <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base">
-                            SAN &amp; Local Storage Analysis
+                        <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
+                            @Language.StorageUtilization
                         </h2>
                     </div>
                 </div>
@@ -236,7 +239,7 @@
                          id="storage-info-bar">
                         <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300 truncate">
                             @Html.Icon("database", "w-[16px] h-[16px] text-cyan-600 dark:text-cyan-400 shrink-0")
-                            <span class="text-slate-600 dark:text-slate-400">SERVER NAME:</span>
+                            <span class="text-slate-600 dark:text-slate-400 uppercase">@Language.ServerName:</span>
                             <span class="font-bold text-slate-900 dark:text-white" id="storage-active-server-name">
                                 @* Server Name *@
                             </span>
@@ -256,8 +259,10 @@
                                     id="storage-active-server-status"
                                     >ONLINE</span
                                 >*@
-                            <span class="text-slate-600 dark:text-slate-400 text-[11px] hidden sm:inline"
-                                  id="storage-active-server-multipath">SAN Disk: 0 Disks</span>
+                            <span class="text-slate-600 dark:text-slate-400 text-[11px] hidden sm:inline">
+                                <span class="uppercase">@Language.Disk</span>:
+                                <span id="storage-active-server-multipath"></span>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -272,27 +277,30 @@
                 <div class="flex justify-between flex-wrap sm:flex-nowrap items-center mb-3">
                     <div class="flex items-center gap-2">
                         @Html.Icon("sync_alt", "w-[18px] h-[18px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
-                        <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base">
-                            Always On AG Health Status
+                        <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
+                            @Language.AlwaysOnAGHealth
                         </h2>
                     </div>
-                    <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs" id="alwayson-badge">0 REPLICAS</span>
+                    <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
+                        <span class="uppercase">@Language.Replica:</span>
+                        <span id="alwayson-badge"></span>
+                    </span>
                 </div>
                 <div class="bg-slate-50 dark:bg-[#0a1220]/70 rounded-lg overflow-hidden">
                     <div class="max-h-[300px] overflow-y-auto snap-mandatory snap-y">
                         <table class="w-full font-mono text-xs text-left text-slate-800 dark:text-slate-200" id="table-alwayson">
                             <thead class="top-0 z-10 sticky bg-slate-100 dark:bg-[#09101c] text-[11px] text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                                 <tr>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">DATABASE</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">REPLICA SERVER</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">ROLE</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">CONN</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">SYNC STATE</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-center">HEALTH</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">LOG QUEUE</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">REDO QUEUE</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">LOG RATE</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">REDO RATE</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.Database</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.ReplicaServer</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.Role</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.Connection</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.SyncState</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap text-center">@Language.Health</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.LogQueue</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.RedoQueue</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.Log_Rate</th>
+                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.RedoRate</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200 dark:divide-[#142033]/40 text-xs"></tbody>
@@ -301,7 +309,7 @@
                 </div>
             </div>
             <div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 -mx-4 mt-3 -mb-4 px-4 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
-                <span class="shadow-sm px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-xs">AUTO FAILOVER: ENABLED</span>
+                <span class="shadow-sm px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-xs">@Language.AutoFailover: @Language.Enabled</span>
                 <!-- <span
                     class="bg-emerald-100 dark:bg-emerald-500/20 shadow-sm px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-xs"
                     >HEALTH CHECK TIMEOUT: 30000ms</span
@@ -325,13 +333,12 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 class="font-sans font-bold text-base text-slate-900 dark:text-white" id="modal-subsystem-title">
-                                Errors Details
+                            <h3 class="font-sans font-bold text-base text-slate-900 dark:text-white capitalize" id="modal-subsystem-title">
+                                @Language.ErrorDetails
                             </h3>
                         </div>
                         <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5" id="modal-subsystem-desc">
-                            Select an incident to view technical root cause, remediation steps, and execute
-                            handler dispatch
+                            @Language.SubErrorDetails
                         </p>
                     </div>
                 </div>
@@ -358,7 +365,7 @@
                         @Html.Icon("search", "w-[16px] h-[16px] absolute left-2 text-slate-500 shrink-0")
                         <input class="bg-white dark:bg-slate-900 pl-8 pr-3 py-1.5 h-8 rounded text-[12px] text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none focus:bg-slate-50 dark:focus:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors w-64 md:w-72"
                                id="incident-search"
-                               placeholder="Filter Incident ID, Source ID... (Ctrl+K)"
+                               placeholder="@Language.SearchByIncident"
                                type="text" />
                     </div>
                     <button class="h-8 px-2.5 rounded bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-[12px] flex items-center gap-1.5 border border-slate-300 dark:border-slate-700 transition-colors"
@@ -366,14 +373,14 @@
                             data-action="expand-all"
                             type="button">
                         @Html.Icon("unfold_more", "w-[16px] h-[16px] text-blue-600 dark:text-blue-400 shrink-0")
-                        <span>Expand All</span>
+                        <span>@Language.ExpandAll</span>
                     </button>
                     <button class="h-8 px-2.5 rounded bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-[12px] flex items-center gap-1.5 border border-slate-300 dark:border-slate-700 transition-colors"
                             id="btn-collapse-all"
                             data-action="collapse-all"
                             type="button">
                         @Html.Icon("unfold_less", "w-[16px] h-[16px] text-blue-600 dark:text-blue-400 shrink-0")
-                        <span>Collapse All</span>
+                        <span>@Language.CollapseAll</span>
                     </button>
                 </div>
             </div>
@@ -390,7 +397,7 @@
             </div> -->
             <button class="px-5 py-3 rounded-lg bg-slate-200 dark:bg-[#142033] hover:bg-slate-300 dark:hover:bg-[#1c2e47] text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white text-xs font-sans font-medium transition-colors uppercase"
                     data-action="close-error-modal">
-                Close
+                @Language.Close
             </button>
         </div>
     </div>
@@ -407,6 +414,59 @@
             employeeName: '@CurrentUser.Info.EmployeeName',
             email: '@CurrentUser.Info.Email'
         };
+
+        const i18n = @Html.Raw(Json.Encode(new {
+                    errorLogs = Language.ErrorLogs,
+                    errorJobs = Language.ErrorJobs,
+                    databaseLock = Language.DatabaseLock,
+                    backup = Language.Backup,
+                    critical = Language.Critical,
+                    high = Language.High,
+                    warning = Language.Warning,
+                    medium = Language.Medium,
+                    low = Language.Low,
+                    noData = Language.NoData,
+                    used = Language.Used,
+                    free = Language.Free,
+                    serverName = Language.ServerName,
+                    filterBySeverity = Language.FilterBySeverity,
+                    sourceId = Language.SourceId,
+                    incidentId = Language.IncidentId,
+                    serverIp = Language.ServerIp,
+                    incidentTitle = Language.IncidentTitle,
+                    errorMessage = Language.ErrorMessage,
+                    severity = Language.Severity,
+                    systemName = Language.SystemName,
+                    incidentGroup = Language.IncidentGroup,
+                    viewDetail = Language.ViewDetail,
+                    incidentDetails = Language.IncidentDetails,
+                    rootCause = Language.RootCause,
+                    actionPlan = Language.ActionPlan,
+                    incident = Language.Incident,
+                    site = Language.Site,
+                    databaseName = Language.DatabaseName,
+                    message = Language.Message,
+                    backupServerPath = Language.BackupServerPath,
+                    createdAt = Language.CreatedAt,
+                    status = Language.Status,
+                    department = Language.Department,
+                    autoGeneratedActionPlan = Language.AutoGeneratedActionPlan,
+                    autoGeneratedRootCause = Language.AutoGeneratedRootCause,
+                    incidentType = Language.IncidentType,
+                    showLess = Language.ShowLess,
+                    error = Language.Error,
+                    copy = Language.Copy,
+                    collapseErrorList = Language.CollapseErrorList,
+                    showMoreErrors = Language.ShowMoreErrors,
+                    owner = Language.Owner,
+                    confirm = Language.Confirm,
+                    doing = Language.Doing,
+                    done = Language.Done,
+                    noIncidentDiagnostic = Language.NoIncidentDiagnostic,
+                    noIncidentsMatchSeverity = Language.NoIncidentsMatchSeverity,
+                    tryAdjustCategoryTabs = Language.TryAdjustCategoryTabs,
+                    normal = Language.Normal
+                }));
     </script>
     <script type="module" src="@Url.Content("~/Scripts/custom/objects/index.js")"></script>
 }

@@ -1,10 +1,12 @@
-﻿@{
+﻿@using System.Globalization
+@using Web.Resources;
+@{
     string cookieToken, formToken;
     System.Web.Helpers.AntiForgery.GetTokens(null, out cookieToken, out formToken);
 }
 
 <!DOCTYPE html>
-<html>
+<html lang="@CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
