@@ -2251,7 +2251,7 @@ async function handleBackupStatusSave() {
         const result = await ApiClient.post(API_ENDPOINT, params);
         let data = parseApiData(result, []);
 
-        if (result.success) {
+        if (data.result === 'OK') {
             Toast.success(data.message, { position: 'top-center' });
             closeBackupStatusModal();
             getIncidentDetailsByCategory();
