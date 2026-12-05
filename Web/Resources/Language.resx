@@ -316,7 +316,7 @@
     <value>Root cause</value>
   </data>
   <data name="SearchByIncident" xml:space="preserve">
-    <value>Search by Incident ID, Source ID, or keyword...</value>
+    <value>Search by Incident ID, Source ID...(Ctrl +K)</value>
   </data>
   <data name="ServerIp" xml:space="preserve">
     <value>Server IP</value>
@@ -413,5 +413,11 @@
   </data>
   <data name="Normal" xml:space="preserve">
     <value>Normal</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="UpdateBackupStatus" xml:space="preserve">
+    <value>Update backup status</value>
   </data>
 </root>

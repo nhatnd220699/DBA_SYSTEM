@@ -1,0 +1,32 @@
+﻿@layer base {
+    /* Default: Vietnamese / English */
+    :root {
+        --font-family-base: "Inter", "Segoe UI", Arial, sans-serif;
+        --font-family-mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    /* Simplified Chinese */
+    html[lang="zh-CN"] {
+        --font-family-base: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        --font-family-mono: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    /* Traditional Chinese */
+    html[lang="zh-TW"] {
+        --font-family-base: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        --font-family-mono: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    /* Global typography */
+    body {
+        font-family: var(--font-family-base);
+    }
+
+    code,
+    pre,
+    kbd,
+    samp,
+    .font-mono {
+        font-family: var(--font-family-mono);
+    }
+}

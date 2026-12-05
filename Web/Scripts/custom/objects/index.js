@@ -19,7 +19,8 @@ const STEP = Object.freeze({
     LARGE_TABLE_STATUS: 'Get_LargeTable_Status',
     DISK_SPACE_STATUS: 'Get_DiskSpace_Status',
     INCIDENT_DETAIL: 'Get_Incident_Detail',
-    UPDATE_INCIDENT_STATUS: 'Update_Incident_Status'
+    UPDATE_INCIDENT_STATUS: 'Update_Incident_Status',
+    UPDATE_DBBACKUP_STATUS: 'Update_DBBackup_Status'
 });
 
 const CATEGORY_STEP = Object.freeze({
@@ -100,7 +101,8 @@ const filterSummary = {
             count: 0,
             dotColor: 'bg-red-400 dark:bg-red-400',
             textColor: 'text-red-800 dark:text-red-400',
-            activeBg: 'bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-500/40',
+            //activeBg: 'bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-500/40',
+            activeBg: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-500/40',
         },
         {
             id: 'high',
@@ -108,7 +110,8 @@ const filterSummary = {
             count: 0,
             dotColor: 'bg-orange-400 dark:bg-orange-400',
             textColor: 'text-orange-800 dark:text-orange-400',
-            activeBg: 'bg-orange-100 dark:bg-orange-900/30 border-orange-300 dark:border-orange-500/40',
+            //activeBg: 'bg-orange-100 dark:bg-orange-900/30 border-orange-300 dark:border-orange-500/40',
+            activeBg: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-500/40',
         },
         {
             id: 'medium',
@@ -124,7 +127,8 @@ const filterSummary = {
             count: 0,
             dotColor: 'bg-gray-400 dark:bg-gray-400',
             textColor: 'text-gray-800 dark:text-gray-400',
-            activeBg: 'bg-gray-100 dark:bg-gray-500/30 border-gray-300 dark:border-gray-500/40',
+            //activeBg: 'bg-gray-100 dark:bg-gray-500/30 border-gray-300 dark:border-gray-500/40',
+            activeBg: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-500/40',
         },
     ],
 };
@@ -317,7 +321,7 @@ function formatHealthLevel(health, message = '') {
     const isHealthy = ['HEALTHY', 'OK'].includes(value);
 
     const badge = `
-        <span class="inline-block px-2 py-0.5 rounded font-bold text-[11px] ${!isHealthy ? 'underline': ''} ${styles[value] ||
+        <span class="inline-block px-2 py-0.5 rounded font-bold text-[11px] ${!isHealthy ? 'underline' : ''} ${styles[value] ||
         'bg-slate-200/20 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300'
         }">
             ${health || '-'}
@@ -711,8 +715,8 @@ function renderIncidentDetailByCategory(data, state) {
         root.innerHTML = `
             <div class="rounded-xl bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-12 text-center flex flex-col items-center justify-center gap-2">
                 ${renderIcon('search_off', 'w-[36px] h-[36px] text-slate-600 dark:text-slate-500')}
-                <div class="text-[15px] font-semibold text-slate-700 dark:text-slate-300">No incident diagnostic matches found</div>
-                <div class="text-[12px] font-mono text-slate-600 dark:text-slate-500">Try adjusting your category tabs, severity filter, or search query.</div>
+                <div class="text-[15px] font-semibold text-slate-700 dark:text-slate-300">${i18n.noIncidentDiagnostic}</div>
+                <div class="text-[12px] font-mono text-slate-600 dark:text-slate-500">${i18n.tryAdjustCategoryTabs}</div>
             </div >
         `;
         return;
@@ -835,7 +839,7 @@ function renderIncidentDetailByCategory(data, state) {
                     };
 
                     return `
-                        <span class=" inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold
+                        <span class=" inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold font-mono
                             ${colorMap[severity]?.class || 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'}
                         ">
                             ${colorMap[severity]?.text}
@@ -887,6 +891,14 @@ function renderIncidentDetailByCategory(data, state) {
             },
             created_time: {
                 title: i18n.createdAt
+            },
+            action: {
+                title: 'Action',
+                thClass: 'text-center',
+                tdClass: 'text-center',
+                render: (value, item, index) => {
+                    return `<div class="text-center" data-backup-id="${item?.id || ''}" data-backup-status="${item?.status || ''}" data-action="open-backup-status">${renderIcon('edit', 'w-[18px] h-[18px] shrink-0')}</div>`;
+                }
             }
         };
     }
@@ -1155,17 +1167,31 @@ function renderFilterBars(hasCategory = false) {
 function renderSeverityClass(sev) {
     sev = sev?.toLowerCase();
 
+    let obj = null;
+
     if (sev.includes('critical')) {
-        return `bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400 border-red-300 dark:border-red-500/40`;
+        obj = {
+            name: i18n.critical,
+            class: `bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400 border-red-300 dark:border-red-500/40`
+        }
     } else if (sev.includes('high')) {
-        return `bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-400 border-orange-300 dark:border-orange-500/40`;
+        obj = {
+            name: i18n.high,
+            class: `bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-400 border-orange-300 dark:border-orange-500/40`
+        }
     } else if (sev.includes('medium')) {
-        return `bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 border-blue-300 dark:border-blue-500/40`;
+        obj = {
+            name: i18n.medium,
+            class: `bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 border-blue-300 dark:border-blue-500/40`
+        }
     } else if (sev.includes('low')) {
-        return `bg-gray-100 dark:bg-gray-500/30 text-gray-800 dark:text-gray-400 border-gray-300 dark:border-gray-500/40`;
+        obj = {
+            name: i18n.low,
+            class: `bg-gray-100 dark:bg-gray-500/30 text-gray-800 dark:text-gray-400 border-gray-300 dark:border-gray-500/40`
+        }
     }
 
-    return '';
+    return obj ?? {};
 }
 
 function renderIncidentStatusClass(status) {
@@ -1189,27 +1215,31 @@ function renderGroupSeverityBadge(criticalCount, highCount, mediumCount, lowCoun
         {
             count: Number(criticalCount),
             label: i18n?.critical.toUpperCase(),
-            color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-300 dark:border-red-500/40'
+            color: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-300 dark:border-red-500/40',
+            hasDisplay: appState.selectedSeverities.includes('critical')
         },
         {
             count: Number(highCount),
             label: i18n?.high.toUpperCase(),
-            color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 border-orange-300 dark:border-orange-500/40'
+            color: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 border-orange-300 dark:border-orange-500/40',
+            hasDisplay: appState.selectedSeverities.includes('high')
         },
         {
             count: Number(mediumCount),
             label: i18n?.medium.toUpperCase(),
-            color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 border-blue-300 dark:border-blue-500/40'
+            color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 border-blue-300 dark:border-blue-500/40',
+            hasDisplay: appState.selectedSeverities.includes('medium')
         },
         {
             count: Number(lowCount),
             label: i18n?.low.toUpperCase(),
-            color: 'bg-gray-100 dark:bg-gray-500/30 text-gray-800 dark:text-gray-400 border-gray-300 dark:border-gray-500/40'
+            color: 'bg-gray-100 dark:bg-gray-500/30 text-gray-800 dark:text-gray-400 border-gray-300 dark:border-gray-500/40',
+            hasDisplay: appState.selectedSeverities.includes('low')
         }
     ];
 
     return severities
-        .filter(item => item.count > 0)
+        .filter(item => item.count > 0 && item.hasDisplay)
         .map(item => `
             <span class="px-2 py-0.5 rounded-full font-mono text-[10px] uppercase font-bold tracking-wider ${item.color}">
                 ${item.count} ${item.label}
@@ -1244,7 +1274,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
 
     const visibleMessages = isExpanded ? messages : messages.slice(0, 2);
 
-    const hiddenCount = Math.max( messages.length - 2, 0);
+    const hiddenCount = Math.max(messages.length - 2, 0);
 
     return `
         <div
@@ -1253,21 +1283,21 @@ const renderErrorMessages = (errorMessages, incidentId) => {
         >
             <div class="space-y-3">
                 ${visibleMessages.map((error, index) => {
-                    const rawMessage = error?.error_message || 'No error message';
+        const rawMessage = error?.error_message || 'No error message';
 
-                    const escapedFullMessage = StringUtils.escapeHtml(rawMessage).replace(/\n/g, '<br>');
+        const escapedFullMessage = StringUtils.escapeHtml(rawMessage).replace(/\n/g, '<br>');
 
-                    const expandedKey = `${incidentKey}_${index}`;
+        const expandedKey = `${incidentKey}_${index}`;
 
-                    const isExpandedMessage = appState.expandedErrorMessages?.has(expandedKey);
+        const isExpandedMessage = appState.expandedErrorMessages?.has(expandedKey);
 
-                    const MAX_LENGTH = 100;
+        const MAX_LENGTH = 100;
 
-                    const isLongMessage = rawMessage.length > MAX_LENGTH;
+        const isLongMessage = rawMessage.length > MAX_LENGTH;
 
-                    const shortMessage = StringUtils.escapeHtml(rawMessage.substring(0, MAX_LENGTH)).replace(/\n/g, '<br>');
+        const shortMessage = StringUtils.escapeHtml(rawMessage.substring(0, MAX_LENGTH)).replace(/\n/g, '<br>');
 
-                    return `
+        return `
                         <div
                             class="error-message-item copy-wrapper rounded-lg overflow-hidden border border-rose-200 dark:border-rose-500/20 bg-white dark:bg-[#0d1626]"
                         >
@@ -1357,7 +1387,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
                                 </div>
 
                                 ${isLongMessage
-                                        ? `
+                ? `
                                             <button
                                                 type="button"
                                                 data-action="toggle-error-message"
@@ -1368,12 +1398,12 @@ const renderErrorMessages = (errorMessages, incidentId) => {
                                                 ${isExpandedMessage ? i18n.showLess : i18n.viewDetail}
                                             </button>
                                         `
-                                        : ''
-                                }
+                : ''
+            }
                             </div>
                         </div>
                     `;
-                }).join('')}
+    }).join('')}
             </div>
 
             ${messages.length > 2
@@ -1386,7 +1416,7 @@ const renderErrorMessages = (errorMessages, incidentId) => {
                             aria-expanded="${isExpanded}"
                             class="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-rose-200 dark:border-rose-500/20 bg-rose-50/60 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-mono text-[11px] font-semibold transition-colors"
                         >
-                            ${renderIcon(isExpanded ? 'expand_less': 'expand_more', 'w-[18px] h-[18px]')}
+                            ${renderIcon(isExpanded ? 'expand_less' : 'expand_more', 'w-[18px] h-[18px]')}
 
                             <span>
                                 ${isExpanded ? i18n.collapseErrorList : i18n.showMoreErrors.replace('{0}', hiddenCount)}
@@ -1399,7 +1429,6 @@ const renderErrorMessages = (errorMessages, incidentId) => {
         </div>
     `;
 };
-
 
 function renderIncidentDirectory(data, state) {
 
@@ -1466,19 +1495,19 @@ function renderIncidentDirectory(data, state) {
                 return true;
             });
 
-            // If category matches, or there is a query matching group title
-            const groupMatchesQuery = query && (group.incident_group.toLowerCase().includes(query));
+            //// If category matches, or there is a query matching group title
+            //const groupMatchesQuery = query && (group.incident_group.toLowerCase().includes(query));
 
-            if (matchingIncidents.length === 0 && !groupMatchesQuery && query) {
-                return null;
-            }
+            //if (matchingIncidents.length === 0 && !groupMatchesQuery && query) {
+            //    return null;
+            //}
 
             return {
                 ...group,
                 filteredIncidents: matchingIncidents,
             };
         })
-        .filter(Boolean);
+        .filter(group => group.filteredIncidents.length > 0);
 
     if (filteredGroups.length === 0) {
         root.innerHTML = `
@@ -1542,6 +1571,7 @@ function renderIncidentDirectory(data, state) {
                             const lvl2IconClass = isIncidentExpanded
                                 ? 'lvl2-icon text-emerald-700 dark:text-emerald-400 w-[20px] h-[20px] text-[20px] transition-transform duration-200 rotate-90'
                                 : 'lvl2-icon text-slate-600 dark:text-slate-500 w-[20px] h-[20px] text-[20px] transition-transform duration-200';
+                            const severity = renderSeverityClass(incident.incident_level);
 
                             return `
                                     <!-- ---------- LEVEL 2: INCIDENT ROW ---------- -->
@@ -1552,7 +1582,7 @@ function renderIncidentDirectory(data, state) {
                                                 <div class="flex flex-col min-w-0">
                                                     <div class="flex items-center gap-2 flex-wrap">
                                                         <span class="text-[14px] font-medium text-slate-900 dark:text-slate-100">${incident.incident_title}</span>
-                                                        <span class="px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold ${renderSeverityClass(incident.incident_level)}">${incident.incident_level}</span>
+                                                        <span class="px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold ${severity.class}">${severity.name}</span>
                                                     </div>
                                                     <div class="flex items-center gap-2 text-slate-600 dark:text-slate-500 font-mono text-[11px] mt-0.5 flex-wrap">
                                                         <span class="text-blue-700 dark:text-blue-400 font-medium">${i18n.department}: [${incident?.department}]</span>
@@ -1669,6 +1699,7 @@ function renderIncidentDirectory(data, state) {
     root.innerHTML = html;
 }
 
+
 async function copyTextToClipboard(text) {
     try {
         await navigator.clipboard.writeText(text);
@@ -1689,7 +1720,7 @@ async function handleCopy(btn) {
 
     if (!success) return;
 
-    Toast.success(`Copied: ${text.substring(0, 42)}...`, { position: 'bottom-right', duration: 1500 });
+    Toast.success(`${i18n.copied}: ${text.substring(0, 42)}...`, { position: 'bottom-right', duration: 1500 });
     const icon = btn.querySelector('.icon');
 
     btn.innerHTML = renderIcon('check', 'w-[16px] h-[16px] text-emerald-700 dark:text-emerald-400');
@@ -1792,7 +1823,7 @@ function handleSwitchStorageSever(tab) {
 
     if (nameEl) nameEl.innerText = server.server_name;
     if (ipEl) ipEl.innerText = '[' + server.server_ip + ']';
-    if (multipathEl) multipathEl.innerText =  server.count;
+    if (multipathEl) multipathEl.innerText = server.count;
 
     // 3. Switch Disk Storage Panes with smooth fade transition
     const panes = document.querySelectorAll('.storage-pane');
@@ -2168,6 +2199,72 @@ function handleShowErrorMessageModal(incident) {
     });
 }
 
+function openBackupStatusModal(backupId, backupStatus) {
+    appState.selectedBackupId = backupId;
+    appState.selectBackupValue = backupStatus;
+
+    const modal = document.getElementById('backup-status-modal');
+    const select = document.getElementById('backup-status-select');
+
+    if (modal) {
+        if (select) select.value = backupStatus || '';
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    lockScroll();
+}
+
+function closeBackupStatusModal() {
+    const modal = document.getElementById('backup-status-modal');
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+
+    appState.selectedBackupId = null;
+    appState.selectBackupValue = null;
+    document.getElementById('backup-status-select').value = '';
+
+    unlockScroll();
+}
+
+async function handleBackupStatusSave() {
+    if (
+        appState.selectedBackupId === null ||
+        appState.selectedBackupId === undefined ||
+        appState.selectedBackupId === ''
+    ) {
+        return;
+    }
+
+
+    try {
+        const status = document.getElementById('backup-status-select')?.value?.trim();
+
+        if (!status) {
+            Toast.warning(`Status connot be empty!`, { position: 'top-center' });
+            return;
+        }
+
+        const params = buildApiParams(STEP.UPDATE_DBBACKUP_STATUS, { ID: appState?.selectedBackupId, Status: status });
+        const result = await ApiClient.post(API_ENDPOINT, params);
+        let data = parseApiData(result, []);
+
+        if (result.success) {
+            Toast.success(data.message, { position: 'top-center' });
+            closeBackupStatusModal();
+            getIncidentDetailsByCategory();
+        } else {
+            Toast.error(data.message, { position: 'top-center' });
+        }
+
+    } catch (err) {
+        console.error(err);
+    }
+
+}
+
 async function handleClick(e) {
     const actionEl = e.target.closest('[data-action]');
     if (!actionEl) return;
@@ -2247,6 +2344,17 @@ async function handleClick(e) {
 
             renderIncidentDirectory(incidentGroupsData_Beta, appState);
             break;
+        case 'open-backup-status':
+            const backupId = actionEl.dataset.backupId;
+            const backupStatus = actionEl.dataset.backupStatus;
+            openBackupStatusModal(backupId, backupStatus);
+            break;
+        case 'close-backup-status':
+            closeBackupStatusModal();
+            break;
+        case 'backup-status-save':
+            handleBackupStatusSave();
+            break;
         default:
             break;
     }
@@ -2291,6 +2399,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.getElementById('error-summary')?.addEventListener('click', handleClick);
     document.getElementById('san-server-tabs')?.addEventListener('click', handleClick);
     document.getElementById('error-modal')?.addEventListener('click', handleClick);
+    document.getElementById('backup-status-modal')?.addEventListener('click', handleClick);
 
     // Search Input Realtime Listener
     const searchInput = document.getElementById('incident-search');

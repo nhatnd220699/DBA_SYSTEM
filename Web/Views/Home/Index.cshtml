@@ -11,7 +11,7 @@
         <div class="flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="critical_high">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Critical/@Language.High</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Critical/@Language.High</span>
                 </div>
                 <div class="font-mono font-bold text-rose-600 dark:text-rose-600 text-xl md:text-3xl tracking-tight" id="kpi-high">
                     0
@@ -26,7 +26,7 @@
         <div class="flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="medium_low">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Medium/@Language.Low</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Medium/@Language.Low</span>
                 </div>
                 <div class="font-mono font-bold text-slate-900 dark:text-slate-100 text-xl md:text-3xl tracking-tight" id="kpi-medium">
                     0
@@ -41,7 +41,7 @@
         <div class="flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Storage</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Storage</span>
                 </div>
                 <div class="font-mono font-bold text-slate-900 dark:text-slate-100 text-xl md:text-3xl tracking-tight" id="kpi-capcity">
                     0
@@ -56,7 +56,7 @@
         <div class="flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl p-5 lg:px-4 lg:py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
-                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-xs uppercase tracking-wider">@Language.Backup</span>
+                    <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Backup</span>
                 </div>
                 <div class="font-mono font-bold text-slate-900 dark:text-slate-100 text-xl md:text-3xl tracking-tight" id="kpi-backup">
                     0%
@@ -97,7 +97,7 @@
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">@Language.ErrorLogs</span>
+                                    <span class="error-title font-sans font-medium text-sm text-slate-900 dark:text-white transition-colors">@Language.ErrorLogs</span>
                                 </div>
                             </div>
                             <div class="mt-2 flex items-center gap-2">
@@ -116,7 +116,7 @@
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex item-center gap-2">
-                                    <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">
+                                    <span class="error-title font-sans font-medium text-sm text-slate-900 dark:text-white transition-colors">
                                         @Language.ErrorJobs
                                     </span>
                                 </div>
@@ -137,7 +137,7 @@
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">
+                                    <span class="error-title font-sans font-medium text-sm text-slate-900 dark:text-white transition-colors">
                                         @Language.DatabaseLock
                                     </span>
                                 </div>
@@ -158,7 +158,7 @@
                         <div class="flex-1">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="error-title font-sans font-semibold text-sm text-slate-900 dark:text-white transition-colors">
+                                    <span class="error-title font-sans font-medium text-sm text-slate-900 dark:text-white transition-colors">
                                         @Language.Backup
                                     </span>
                                 </div>
@@ -289,7 +289,7 @@
                 <div class="bg-slate-50 dark:bg-[#0a1220]/70 rounded-lg overflow-hidden">
                     <div class="max-h-[300px] overflow-y-auto snap-mandatory snap-y">
                         <table class="w-full font-mono text-xs text-left text-slate-800 dark:text-slate-200" id="table-alwayson">
-                            <thead class="top-0 z-10 sticky bg-slate-100 dark:bg-[#09101c] text-[11px] text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                            <thead class="top-0 z-10 sticky bg-slate-100 dark:bg-[#09101c] text-xs text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                                 <tr>
                                     <th class="px-3 py-2.5 whitespace-nowrap">@Language.Database</th>
                                     <th class="px-3 py-2.5 whitespace-nowrap">@Language.ReplicaServer</th>
@@ -403,6 +403,49 @@
     </div>
 </div>
 
+<div class="fixed inset-0 bg-black/40 z-50 hidden items-center justify-center p-3 sm:p-5"
+     id="backup-status-modal">
+    <div class="w-full max-w-md bg-white dark:bg-[#09101c] rounded-2xl shadow-2xl shadow-black border border-slate-200 dark:border-slate-800/80 flex flex-col overflow-hidden">
+        <div class="p-4 bg-slate-50 dark:bg-[#0e1726] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div>
+                    <h3 class="font-sans font-bold text-base text-slate-900 dark:text-white">@Language.UpdateBackupStatus</h3>
+                </div>
+            </div>
+
+            <button class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#152238] transition-colors"
+                    data-action="close-backup-status">
+                @Html.Icon("close", "w-[20px] h-[20px] shrink-0")
+            </button>
+        </div>
+
+        <div class="p-5 space-y-3">
+            <label class="block text-sm font-medium">
+                @Language.Status
+            </label>
+
+            <select id="backup-status-select"
+                    class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 bg-white dark:bg-slate-700">
+                <option value="">--Select status--</option>
+                <option value="OPEN">@Language.Open</option>
+                <option value="DOING">@Language.Doing</option>
+                <option value="DONE">@Language.Done</option>
+            </select>
+        </div>
+
+        <div class="p-3 bg-slate-50 dark:bg-[#0a1220] border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-end gap-2.5 font-mono text-xs">
+            <button class="px-4 py-2 rounded-lg bg-slate-200 dark:bg-[#142033] hover:bg-slate-300 dark:hover:bg-[#1c2e47] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors font-sans text-xs font-medium" data-action="close-backup-status">
+                @Language.Close
+            </button>
+
+            <button class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-sans text-xs font-bold transition-all shadow-lg shadow-blue-600/30 flex items-center gap-1.5"
+                    data-action="backup-status-save">
+                <span>@Language.Save</span>
+            </button>
+        </div>
+    </div>
+</div>
+
 
 <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
 <div class="right-5 bottom-5 z-50 fixed flex flex-col gap-2 pointer-events-none" id="toast-container"></div>
@@ -465,7 +508,8 @@
                     noIncidentDiagnostic = Language.NoIncidentDiagnostic,
                     noIncidentsMatchSeverity = Language.NoIncidentsMatchSeverity,
                     tryAdjustCategoryTabs = Language.TryAdjustCategoryTabs,
-                    normal = Language.Normal
+                    normal = Language.Normal,
+                    copied = Language.Copied
                 }));
     </script>
     <script type="module" src="@Url.Content("~/Scripts/custom/objects/index.js")"></script>

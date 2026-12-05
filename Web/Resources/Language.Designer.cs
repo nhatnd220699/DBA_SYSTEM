@@ -736,7 +736,16 @@ namespace Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Search by Incident ID, Source ID, or keyword....
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        public static string Save {
+            get {
+                return ResourceManager.GetString("Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search by Incident ID, Source ID...(Ctrl +K).
         /// </summary>
         public static string SearchByIncident {
             get {
@@ -912,6 +921,15 @@ namespace Web.Resources {
         public static string TryAdjustCategoryTabs {
             get {
                 return ResourceManager.GetString("TryAdjustCategoryTabs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update backup status.
+        /// </summary>
+        public static string UpdateBackupStatus {
+            get {
+                return ResourceManager.GetString("UpdateBackupStatus", resourceCulture);
             }
         }
         

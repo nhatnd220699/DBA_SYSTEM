@@ -123,36 +123,6 @@
                  id="language-dropdown">
 
                 <div class="space-y-0.5">
-
-                    <!-- English -->
-                    <a href="Language/Change?lang=en-US"
-                       class="flex items-center justify-between gap-2.5
-                      px-3 py-2 rounded-lg text-xs transition-colors
-                      @(currentLang == "en-US"
-                          ? "bg-blue-50 dark:bg-cyan-500/10 text-blue-700 dark:text-cyan-300"
-                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#121c2d] hover:text-slate-900 dark:hover:text-white")">
-
-                        <span class="flex items-center  gap-2.5 whitespace-nowrap">
-                            <span class="flex justify-center items-center
-                                 bg-slate-100 dark:bg-[#0e1726]
-                                 border border-slate-200 dark:border-slate-700
-                                 rounded-full w-6 h-6
-                                 font-mono font-bold text-[10px]">
-                                EN
-                            </span>
-
-                            <span class="font-medium">English</span>
-                        </span>
-
-                        @if (currentLang == "en-US")
-                        {
-                            @Html.Icon(
-                                "check",
-                                "w-[16px] h-[16px] shrink-0"
-                            )
-                        }
-                    </a>
-
                     <!-- Chinese -->
                     <a href="Language/Change?lang=zh-CN"
                        class="flex items-center justify-between gap-2.5
@@ -215,6 +185,35 @@
                             )
                         }
                     </a>
+
+                    <!-- English -->
+                    <a href="Language/Change?lang=en-US"
+                       class="flex items-center justify-between gap-2.5
+                      px-3 py-2 rounded-lg text-xs transition-colors
+                      @(currentLang == "en-US"
+                          ? "bg-blue-50 dark:bg-cyan-500/10 text-blue-700 dark:text-cyan-300"
+                          : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#121c2d] hover:text-slate-900 dark:hover:text-white")">
+
+                        <span class="flex items-center  gap-2.5 whitespace-nowrap">
+                            <span class="flex justify-center items-center
+                                 bg-slate-100 dark:bg-[#0e1726]
+                                 border border-slate-200 dark:border-slate-700
+                                 rounded-full w-6 h-6
+                                 font-mono font-bold text-[10px]">
+                                EN
+                            </span>
+
+                            <span class="font-medium">English</span>
+                        </span>
+
+                        @if (currentLang == "en-US")
+                        {
+                            @Html.Icon(
+                                "check",
+                                "w-[16px] h-[16px] shrink-0"
+                            )
+                        }
+                    </a>
                 </div>
             </div>
         </div>
@@ -244,7 +243,19 @@
 
                 <div class="relative">
                     <div class="flex justify-center items-center bg-gradient-to-br from-cyan-500/70 to-blue-600/70 shadow rounded-xl w-8 h-8 font-mono font-bold text-white text-xs">
-                        @Html.Icon("person", "w-[18px] h-[18px] shrink-0")
+                        @if (string.Equals(user.Role, "SUPER_ADMIN", StringComparison.OrdinalIgnoreCase))
+                        {
+                            @Html.Icon("cat", "w-[24px] h-[24px]")
+
+                        }
+                        else if (string.Equals(user.Role, "KITCHEN_ADMIN", StringComparison.OrdinalIgnoreCase))
+                        {
+                            @Html.Icon("chicken", "w-[24px] h-[24px]")
+                        }
+                        else
+                        {
+                            @Html.Icon("person", "w-[18px] h-[18px] shrink-0")
+                        }
                     </div>
                     <span class="right-0 bottom-0 absolute bg-emerald-400 rounded-full ring-white dark:ring-[#070d17] ring-2 w-2.5 h-2.5"></span>
                 </div>
@@ -298,7 +309,7 @@
     <div class="w-full max-w-xl bg-white dark:bg-[#09101c] rounded-2xl shadow-2xl shadow-black border border-slate-200 dark:border-slate-800/80 flex flex-col overflow-hidden">
         <div class="p-4 bg-slate-50 dark:bg-[#0e1726] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <h3 class="font-sans font-bold text-base text-slate-900 dark:text-white">Account information</h3>
+                <h3 class="font-sans font-bold text-base text-slate-900 dark:text-white">@Language.AccountInformation</h3>
             </div>
 
             <button class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#152238] transition-colors"

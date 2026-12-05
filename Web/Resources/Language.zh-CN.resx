@@ -316,7 +316,7 @@
     <value>根本原因</value>
   </data>
   <data name="SearchByIncident" xml:space="preserve">
-    <value>按故障 ID、源 ID 或关键字搜索……</value>
+    <value>按故障 ID、源 ID 或关键字搜索…(Ctrl + K)</value>
   </data>
   <data name="ServerIp" xml:space="preserve">
     <value>服务器 IP 地址</value>
@@ -413,5 +413,12 @@
   </data>
   <data name="Normal" xml:space="preserve">
     <value>正常</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="UpdateBackupStatus" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
 </root>

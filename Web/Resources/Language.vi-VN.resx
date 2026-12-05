@@ -316,7 +316,7 @@
     <value>Nguyên nhân gốc rễ</value>
   </data>
   <data name="SearchByIncident" xml:space="preserve">
-    <value>Tìm kiếm theo mã sự cố...</value>
+    <value>Tìm kiếm theo mã sự cố...(Ctrl + K)</value>
   </data>
   <data name="ServerIp" xml:space="preserve">
     <value>Địa chỉ IP máy chủ</value>
@@ -413,5 +413,11 @@
   </data>
   <data name="Normal" xml:space="preserve">
     <value>Bình thường</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Lưu lại</value>
+  </data>
+  <data name="UpdateBackupStatus" xml:space="preserve">
+    <value>Cập nhật trạng thái sao lưu</value>
   </data>
 </root>

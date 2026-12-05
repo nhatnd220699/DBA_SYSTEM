@@ -147,8 +147,10 @@
       <DependentUpon>Language.resx</DependentUpon>
     </Compile>
     <Content Include="Content\css\app.css" />
+    <Content Include="Content\css\base\typography.css" />
     <Content Include="Content\dist\app.css" />
     <Content Include="Content\dist\app.min.css" />
+    <Content Include="Content\images\favicon\robot.svg" />
     <Content Include="Content\temp\error_logs.json" />
     <Content Include="Content\temp\job_logs.json" />
     <Content Include="Content\temp\error_summary.json" />

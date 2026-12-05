@@ -1,7 +1,28 @@
-﻿
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Typography configuration */
+@layer base {
+    :root {
+        --font-family-base: "Inter", "Segoe UI", sans-serif;
+        --font-family-mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    html[lang="zh-CN"] {
+        --font-family-base: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        --font-family-mono: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    html[lang="zh-TW"] {
+        --font-family-base: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        --font-family-mono: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+        font-family: var(--font-family-base);
+    }
+}
 
 /* Custom CSS */
 :root {

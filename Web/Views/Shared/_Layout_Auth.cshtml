@@ -3,6 +3,16 @@
 @{
     string cookieToken, formToken;
     System.Web.Helpers.AntiForgery.GetTokens(null, out cookieToken, out formToken);
+
+    var currentLanguage = CultureInfo.CurrentUICulture.Name;
+
+    var isChineseSimplified = currentLanguage.Equals(
+        "zh-CN", StringComparison.OrdinalIgnoreCase);
+
+    var isChineseTraditional = currentLanguage.Equals(
+        "zh-TW", StringComparison.OrdinalIgnoreCase);
+
+    var isChinese = isChineseSimplified || isChineseTraditional;
 }
 
 <!DOCTYPE html>
@@ -13,60 +23,29 @@
     <meta name="app-root" content="@Url.Content("~/")" />
     <meta name="csrf-form-token" content="@formToken" />
     <title>@ViewBag.Title - AI DBA Agent</title>
+
     <link rel="icon" type="image/svg+xml" href="@Url.Content("~/Content/images/favicon/robot.svg")" />
+
     <link rel="stylesheet" href="@Url.Content("~/Content/dist/app.min.css")" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    @* Inter + JetBrains Mono: Vietnamese / English / Technical *@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    @*<script src="@Url.Content("~/Scripts/libs/tailwind/tailwind.js")"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        noc: {
-                            canvas: '#040810',
-                            panel: '#09101c',
-                            card: '#0e1726',
-                            inner: '#142033',
-                            accent: '#38bdf8',
-                            success: '#34d399',
-                            warning: '#fbbf24',
-                            danger: '#f43f5e',
-                        },
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                },
-            },
-        };
-    </script>
-    <style>
-        body {
-            background-color: #040810;
-            color: #f1f5f9;
-            overflow-x: hidden;
-        }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
+    @* Chinese Simplified *@
+    @if (isChineseSimplified)
+    {
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" />
+    }
 
-        ::-webkit-scrollbar-track {
-            background: #09101c;
-        }
+    @* Chinese Traditional *@
+    @if (isChineseTraditional)
+    {
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" />
+    }
 
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-
-            ::-webkit-scrollbar-thumb:hover {
-                background: #38bdf8;
-            }
-    </style>*@
     @RenderSection("styles", required: false)
 </head>
 <body class="min-h-screen relative w-full flex flex-column items-center bg-[#f1f1f1] backdrop-blur-sm transition-opacity antialiased selection:bg-cyan-100 selection:text-cyan-900d">
