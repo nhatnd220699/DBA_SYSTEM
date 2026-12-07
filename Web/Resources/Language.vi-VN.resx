@@ -420,4 +420,16 @@
   <data name="UpdateBackupStatus" xml:space="preserve">
     <value>Cập nhật trạng thái sao lưu</value>
   </data>
+  <data name="BackToHome" xml:space="preserve">
+    <value>Về trang chủ</value>
+  </data>
+  <data name="SelectStatus" xml:space="preserve">
+    <value>Chọn trạng thái</value>
+  </data>
+  <data name="SwitchedToStorageTelemetry" xml:space="preserve">
+    <value>Đã chuyển sang dữ liệu giám sát lưu trữ của {0} ({1})</value>
+  </data>
+  <data name="TotalCapacity" xml:space="preserve">
+    <value>Tổng dung lượng</value>
+  </data>
 </root>

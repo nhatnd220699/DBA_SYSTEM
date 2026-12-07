@@ -133,6 +133,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Back to home.
+        /// </summary>
+        public static string BackToHome {
+            get {
+                return ResourceManager.GetString("BackToHome", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Backup.
         /// </summary>
         public static string Backup {
@@ -754,6 +763,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select status.
+        /// </summary>
+        public static string SelectStatus {
+            get {
+                return ResourceManager.GetString("SelectStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Server IP.
         /// </summary>
         public static string ServerIp {
@@ -871,6 +889,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Switched to storage telemetry of {0} ({1}).
+        /// </summary>
+        public static string SwitchedToStorageTelemetry {
+            get {
+                return ResourceManager.GetString("SwitchedToStorageTelemetry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sync state.
         /// </summary>
         public static string SyncState {
@@ -903,6 +930,15 @@ namespace Web.Resources {
         public static string TableName {
             get {
                 return ResourceManager.GetString("TableName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total capcaity.
+        /// </summary>
+        public static string TotalCapacity {
+            get {
+                return ResourceManager.GetString("TotalCapacity", resourceCulture);
             }
         }
         

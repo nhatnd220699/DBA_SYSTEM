@@ -102,7 +102,7 @@ const filterSummary = {
             dotColor: 'bg-red-400 dark:bg-red-400',
             textColor: 'text-red-800 dark:text-red-400',
             //activeBg: 'bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-500/40',
-            activeBg: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-500/40',
+            activeBg: 'bg-blue-100 dark:bg-blue-900/50 border-blue-300 dark:border-blue-500/40',
         },
         {
             id: 'high',
@@ -111,7 +111,7 @@ const filterSummary = {
             dotColor: 'bg-orange-400 dark:bg-orange-400',
             textColor: 'text-orange-800 dark:text-orange-400',
             //activeBg: 'bg-orange-100 dark:bg-orange-900/30 border-orange-300 dark:border-orange-500/40',
-            activeBg: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-500/40',
+            activeBg: 'bg-blue-100 dark:bg-blue-900/50 border-blue-300 dark:border-blue-500/40',
         },
         {
             id: 'medium',
@@ -119,7 +119,7 @@ const filterSummary = {
             count: 0,
             dotColor: 'bg-blue-400 dark:bg-blue-400',
             textColor: 'text-blue-800 dark:text-blue-400',
-            activeBg: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-500/40',
+            activeBg: 'bg-blue-100 dark:bg-blue-900/50 border-blue-300 dark:border-blue-500/40',
         },
         {
             id: 'low',
@@ -128,7 +128,7 @@ const filterSummary = {
             dotColor: 'bg-gray-400 dark:bg-gray-400',
             textColor: 'text-gray-800 dark:text-gray-400',
             //activeBg: 'bg-gray-100 dark:bg-gray-500/30 border-gray-300 dark:border-gray-500/40',
-            activeBg: 'bg-blue-100 dark:bg-blue-900/30 border-blue-300 dark:border-blue-500/40',
+            activeBg: 'bg-blue-100 dark:bg-blue-900/50 border-blue-300 dark:border-blue-500/40',
         },
     ],
 };
@@ -197,6 +197,14 @@ async function getKpis() {
     } catch (err) {
         console.error(err);
         Toast.error('Unable to load KPI summary');
+    } finally {
+        document.querySelectorAll('#kpi-container > div').forEach(kpiItem => {
+            if (kpiItem.classList.contains('hidden')) {
+                kpiItem.classList.remove('hidden');
+            } else {
+                kpiItem.classList.add('hidden');
+            }
+        });
     }
 }
 
@@ -257,136 +265,12 @@ async function getErrorSummary() {
 
     } catch (err) {
         console.error(err.message);
+    } finally {
+        document.querySelector('.error-summary-skeleton').classList.add('hidden');
+        document.querySelector('.error-summary-container').classList.remove('hidden');
     }
 }
 
-
-function formatConnectedState(state) {
-    const value = String(state || '').toUpperCase();
-
-    const styles = {
-        CONNECTED: 'text-emerald-700 dark:text-emerald-400',
-        DISCONNECTED: 'text-rose-700 dark:text-rose-400'
-    };
-
-    return `<span class="font-medium ${styles[value] || 'text-yellow-700 dark:text-yellow-400'}">${state || '-'}</span>`;
-}
-
-function formatSyncState(state) {
-    const value = String(state || '').toUpperCase();
-
-    const styles = {
-        SYNCHRONIZED: 'text-emerald-700 dark:text-emerald-400',
-        SYNCHRONIZING: 'text-amber-700 dark:text-amber-400',
-        'NOT SYNCHRONIZING': 'text-rose-700 dark:text-rose-400',
-        INITIALIZING: 'text-cyan-700 dark:text-cyan-400',
-        REVERTING: 'text-orange-700 dark:text-orange-400'
-    };
-
-    return `<span class="font-medium ${styles[value] || 'text-slate-700 dark:text-slate-300'}">${state || '-'}</span>`;
-}
-
-//function formatHealthLevel(health) {
-//    const value = String(health || '').toUpperCase();
-
-//    const styles = {
-//        HEALTHY: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
-//        OK: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
-//        PARTIALLY_HEALTHY: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
-//        NOT_HEALTHY: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
-//        CRITICAL: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
-//        WARNING: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
-//    };
-
-//    return `
-//        <span class="inline-block px-2 py-0.5 rounded font-bold text-[11px] ${styles[value] || 'bg-slate-200/20 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300'
-//        }">
-//            ${health || '-'}
-//        </span>
-//    `;
-//}
-
-function formatHealthLevel(health, message = '') {
-    const value = String(health || '').toUpperCase();
-
-    const styles = {
-        HEALTHY: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
-        OK: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
-        PARTIALLY_HEALTHY: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
-        NOT_HEALTHY: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
-        CRITICAL: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
-        WARNING: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
-    };
-
-    const isHealthy = ['HEALTHY', 'OK'].includes(value);
-
-    const badge = `
-        <span class="inline-block px-2 py-0.5 rounded font-bold text-[11px] ${!isHealthy ? 'underline' : ''} ${styles[value] ||
-        'bg-slate-200/20 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300'
-        }">
-            ${health || '-'}
-        </span>
-    `;
-
-    if (isHealthy || !message) {
-        return badge;
-    }
-
-    return `
-        <div class="group relative inline-block cursor-pointer">
-            ${badge}
-            <div class="
-                hidden group-hover:block
-                absolute z-50 left-1/2 -translate-x-1/2 bottom-full mb-2
-                w-80 max-w-sm
-                bg-slate-900 text-white text-xs
-                p-3 rounded-lg shadow-lg
-                whitespace-normal break-words
-            ">
-                ${message}
-            </div>
-        </div>
-    `;
-}
-
-
-async function getAlwaysOnStatus() {
-    let html = '';
-    let data;
-    const alwaysonBadge = document.getElementById('alwayson-badge');
-
-    try {
-        const params = buildApiParams(STEP.ALWAYS_ON_STATUS, { Dept: dept });
-        const result = await ApiClient.post(API_ENDPOINT, params);
-        data = parseApiData(result, []);
-
-        html = (data || []).map(item => {
-            return `
-            <tr>
-                <td class="px-3 py-2.5 whitespace-nowrap font-bold text-slate-900 dark:text-white">${item.database_name || ''}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap font-bold text-slate-900 dark:text-white">${item.replica_server_name || ''}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200">${item.replica_role || ''}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap font-medium">${formatConnectedState(item.connected_state)}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap">${formatSyncState(item.synchronization_state)}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap text-center">${formatHealthLevel(item.health_level)}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.log_send_queue_kb || ''}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.redo_queue_kb || ''}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.logsendrate_kb_persec || ''}</td>
-                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.redorate_kb_persec || ''}</td>
-            <tr>
-        `;
-        }).join('');
-
-        if (!html) {
-            html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">No data to display</td></tr>`;
-        }
-    } catch (err) {
-        html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">${err.message}</td></tr>`;
-    }
-
-    alwaysonBadge.textContent = data && data.length >= 0 ? data.length : 0;
-    document.getElementById('table-alwayson').querySelector('tbody').innerHTML = html;
-}
 
 
 function formatTableRows(rowCount) {
@@ -469,7 +353,7 @@ async function getLargeTable() {
     tableLargeBadge.textContent = data && data.length >= 0 ? data.length : 0;
 
     const totalCapacity = data?.reduce((acc, item) => { return acc += item.reserved_gb }, 0);
-    totalTablesCapacity.textContent = data && data.length >= 0 ? 'TOTAL CAPACITY (' + data.length + ` TABLES): ${NumberUtils.formatNumber(totalCapacity)} GB` : 'TOTAL CAPACITY'
+    totalTablesCapacity.textContent = data && data.length >= 0 ? `${NumberUtils.formatNumber(totalCapacity)} GB` : '0 GB'
     document.getElementById('table-large').querySelector('tbody').innerHTML = html;
 }
 
@@ -607,7 +491,7 @@ async function getDiskSpace() {
             const gridColumns = storageData.length > 3 ? 4 : 3;
 
             htmlStorageTabs += `
-                <div class="gap-3 grid grid-cols-2 md:grid-cols-${gridColumns} storage-pane transition-opacity duration-300 opacity-100 ${isActive ? 'opacity-100' : 'hidden opacity-0'}"
+                <div class="gap-3 grid grid-cols-1 md:grid-cols-${gridColumns} storage-pane transition-opacity duration-300 opacity-100 ${isActive ? 'opacity-100' : 'hidden opacity-0'}"
                         id="pane-${serverIp}">
                         ${storages}
                 </div>
@@ -619,6 +503,119 @@ async function getDiskSpace() {
         console.error(err.message);
     }
 }
+
+
+
+
+function formatConnectedState(state) {
+    const value = String(state || '').toUpperCase();
+
+    const styles = {
+        CONNECTED: 'text-emerald-700 dark:text-emerald-400',
+        DISCONNECTED: 'text-rose-700 dark:text-rose-400'
+    };
+
+    return `<span class="font-medium ${styles[value] || 'text-yellow-700 dark:text-yellow-400'}">${state || '-'}</span>`;
+}
+
+function formatSyncState(state) {
+    const value = String(state || '').toUpperCase();
+
+    const styles = {
+        SYNCHRONIZED: 'text-emerald-700 dark:text-emerald-400',
+        SYNCHRONIZING: 'text-amber-700 dark:text-amber-400',
+        'NOT SYNCHRONIZING': 'text-rose-700 dark:text-rose-400',
+        INITIALIZING: 'text-cyan-700 dark:text-cyan-400',
+        REVERTING: 'text-orange-700 dark:text-orange-400'
+    };
+
+    return `<span class="font-medium ${styles[value] || 'text-slate-700 dark:text-slate-300'}">${state || '-'}</span>`;
+}
+
+function formatHealthLevel(health, message = '') {
+    const value = String(health || '').toUpperCase();
+
+    const styles = {
+        HEALTHY: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
+        OK: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
+        PARTIALLY_HEALTHY: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
+        NOT_HEALTHY: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
+        CRITICAL: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
+        WARNING: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
+    };
+
+    const isHealthy = ['HEALTHY', 'OK'].includes(value);
+
+    const badge = `
+        <span class="inline-block px-2 py-0.5 rounded font-bold text-[11px] ${!isHealthy ? 'underline' : ''} ${styles[value] ||
+        'bg-slate-200/20 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300'
+        }">
+            ${health || '-'}
+        </span>
+    `;
+
+    if (isHealthy || !message) {
+        return badge;
+    }
+
+    return `
+        <div class="group relative inline-block cursor-pointer">
+            ${badge}
+            <div class="
+                hidden group-hover:block
+                absolute z-50 left-1/2 -translate-x-1/2 bottom-full mb-2
+                w-80 max-w-sm
+                bg-slate-900 text-white text-xs
+                p-3 rounded-lg shadow-lg
+                whitespace-normal break-words
+            ">
+                ${message}
+            </div>
+        </div>
+    `;
+}
+
+
+async function getAlwaysOnStatus() {
+    let html = '';
+    let data;
+    const alwaysonBadge = document.getElementById('alwayson-badge');
+
+    try {
+        const params = buildApiParams(STEP.ALWAYS_ON_STATUS, { Dept: dept });
+        const result = await ApiClient.post(API_ENDPOINT, params);
+        data = parseApiData(result, []);
+
+        html = (data || []).map(item => {
+            return `
+            <tr>
+                <td class="px-3 py-2.5 whitespace-nowrap font-bold text-slate-900 dark:text-white">${item.database_name || ''}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap font-bold text-slate-900 dark:text-white">${item.replica_server_name || ''}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200">${item.replica_role || ''}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap font-medium">${formatConnectedState(item.connected_state)}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap">${formatSyncState(item.synchronization_state)}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap text-center">${formatHealthLevel(item.health_level)}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.log_send_queue_kb || ''}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.redo_queue_kb || ''}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.logsendrate_kb_persec || ''}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap text-slate-700 dark:text-slate-200 text-right">${item.redorate_kb_persec || ''}</td>
+            <tr>
+        `;
+        }).join('');
+
+        if (!html) {
+            html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">No data to display</td></tr>`;
+        }
+    } catch (err) {
+        html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">${err.message}</td></tr>`;
+    }
+
+    alwaysonBadge.textContent = data && data.length >= 0 ? data.length : 0;
+    document.getElementById('table-alwayson').querySelector('tbody').innerHTML = html;
+}
+
+
+
 
 let incidentGroupsData_Beta = [];
 let severityData_Beta = [];
@@ -897,7 +894,9 @@ function renderIncidentDetailByCategory(data, state) {
                 thClass: 'text-center',
                 tdClass: 'text-center',
                 render: (value, item, index) => {
-                    return `<div class="text-center" data-backup-id="${item?.id || ''}" data-backup-status="${item?.status || ''}" data-action="open-backup-status">${renderIcon('edit', 'w-[18px] h-[18px] shrink-0')}</div>`;
+                    return `<div class="flex justify-center group/backup-item hover:cursor-pointer py-2" data-backup-id="${item?.id || ''}" data-backup-status="${item?.status || ''}" data-action="open-backup-status">
+                        ${renderIcon('edit', 'w-[18px] h-[18px] shrink-0 group-hover/backup-item:text-blue-400')}</span>
+                    </div>`;
                 }
             }
         };
@@ -1671,14 +1670,14 @@ function renderIncidentDirectory(data, state) {
                                                             <span class="font-mono text-xs font-bold tracking-wider">${i18n.status}</span>
                                                         </label>
                                                         <select class="w-full bg-white dark:bg-[#060b14] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-sans text-sm px-3 py-2 rounded-lg outline-none focus:border-cyan-300 dark:focus:border-cyan-400" id="status-${incident.incidentid}">
-                                                            <option value="">Select status</option>
+                                                            <option value="">--${i18n.selectStatus}--</option>
                                                             <option value="Doing" ${incident?.status?.toUpperCase() === 'DOING' ? 'selected' : ''}>${i18n.doing}</option>
                                                             <option value="Done" ${incident?.status?.toUpperCase() === 'DONE' ? 'selected' : ''}>${i18n.done}</option>
                                                         </select>
                                                     </div>
                                                 </div>
 
-                                                <!-- Confirmation Button (Nút xác nhận) -->
+                                                <!-- Confirmation Button -->
                                                 <button class="px-5 py-2 rounded-md bg-emerald-500 dark:bg-emerald-500 hover:bg-emerald-400 dark:hover:bg-emerald-400 text-slate-700 dark:text-[#040810] font-sans font-semibold text-sm transition-all shrink-0 shadow-lg shadow-emerald-200/30 dark:shadow-emerald-500/20 flex items-center justify-center gap-1.5 hover:scale-[1.02]" data-action="confirm-incident" data-incident-id="${incident.incidentid}">
                                                     ${renderIcon('check_circle', 'w-[18px] h-[18px]')}
                                                     <span>${i18n.confirm}</span>
@@ -1842,7 +1841,7 @@ function handleSwitchStorageSever(tab) {
     }
 
     //showToast('Switched to storage telemetry of ' + server.server_name + ' (' + server.server_ip + ')', 'info', 1000);
-    Toast.info('Switched to storage telemetry of ' + server.server_name + ' (' + server.server_ip + ')', { position: 'bottom-right' })
+    Toast.info(i18n.switchedToStorageTelemetry.replace('{0}', server.server_name).replace('{1}', server.server_ip), { position: 'bottom-right' })
 }
 
 function handleExpandAll() {
@@ -1867,13 +1866,29 @@ function handleCollapseAll() {
 function handleFilterByCategory(catId, isOnline = true) {
     if (catId === null || catId === undefined || catId === '') return;
 
+    if (catId === appState.selectedCategory) return;
+
     appState.selectedCategory = catId;
     if (isOnline) {
+
+        document.getElementById('accordion-root').innerHTML = `
+            <div class="animate-pulse category-skeleton">
+                <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded mb-3"></div>
+                <div class="space-y-5">
+                    <div class="h-7 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-7 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-7 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-7 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-7 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-7 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                </div>
+            </div>
+        `;
         //getIncidentDetailByKpi();
         getIncidentDetailsByCategory();
     } else {
-        renderFilterBars();
-        renderIncidentDirectory(incidentGroupsData_Beta, appState);
+        //renderFilterBars();
+        //renderIncidentDirectory(incidentGroupsData_Beta, appState);
     }
 }
 
@@ -1991,6 +2006,19 @@ function handleKpi(el) {
     if (modal) {
         modal.classList.remove('hidden');
         lockScroll();
+
+        document.getElementById('accordion-root').innerHTML = `
+            <div class="animate-pulse category-skeleton">
+                <div class="space-y-5">
+                    <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                    <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                </div>
+            </div>
+        `;
         getIncidentDetailByKpi()
     }
 
@@ -2251,7 +2279,7 @@ async function handleBackupStatusSave() {
         const result = await ApiClient.post(API_ENDPOINT, params);
         let data = parseApiData(result, []);
 
-        if (data.result === 'OK') {
+        if (String(data?.result?.toUpperCase() || '') === 'OK') {
             Toast.success(data.message, { position: 'top-center' });
             closeBackupStatusModal();
             getIncidentDetailsByCategory();
@@ -2361,7 +2389,7 @@ async function handleClick(e) {
 }
 
 document.addEventListener('DOMContentLoaded', async function () {
-    const REFRESH_INTERVAL = 12000 * 60 * 1000;
+    const REFRESH_INTERVAL = 120 * 60 * 1000;
     let isRefreshing = false;
 
     async function refreshDashboard() {

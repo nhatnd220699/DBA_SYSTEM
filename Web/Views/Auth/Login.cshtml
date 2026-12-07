@@ -1,17 +1,32 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout_Auth.cshtml";
     ViewBag.Title = "Login";
+
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+
+    var langMap = new Dictionary<string, string>
+{
+        { "en-US", "English" },
+        { "zh-CN", "中文" },
+        { "vi-VN", "Tiếng Việt" }
+    };
+
+    string currentLangText;
+
+    if (!langMap.TryGetValue(currentLang, out currentLangText))
+    {
+        currentLang = "zh-CN";
+        currentLangText = "中文";
+    }
 }
 
 @section Styles{
     <style>
-        /* Edge / IE */
         input[type="password"]::-ms-reveal,
         input[type="password"]::-ms-clear {
             display: none;
         }
 
-        /* Một số Chromium */
         input[type="password"]::-webkit-credentials-auto-fill-button,
         input[type="password"]::-webkit-textfield-decoration-container {
             display: none !important;
@@ -25,6 +40,113 @@
     <div class="absolute -bottom-8 -right-8 w-44 h-44 bg-indigo-100 rounded-full blur-3xl opacity-40 pointer-events-none"></div>
 
     <div class="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8">
+        <div class="relative flex justify-end">
+
+            <button class="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition-colors"
+                    id="login-language-menu-btn"
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+
+                @Html.Icon(
+                    "translate",
+                    "w-[18px] h-[18px] text-blue-600 shrink-0"
+                )
+
+                <span class="text-xs whitespace-nowrap font-semibold">
+                    @currentLangText
+                </span>
+
+                <span id="login-language-menu-arrow"
+                      class="flex items-center transition-transform duration-200">
+                    @Html.Icon(
+                        "keyboard_arrow_down",
+                        "w-[16px] h-[16px] text-slate-400 shrink-0"
+                    )
+                </span>
+            </button>
+
+            <!-- Dropdown -->
+            <div class="hidden absolute right-0 top-full mt-2 w-48 p-2 z-50 bg-white border border-slate-200 rounded-xl shadow-xl shadow-black/10"
+                 id="login-language-dropdown">
+
+                <div class="space-y-0.5">
+
+                    <!-- Chinese -->
+                    <a href="@Url.Action("Change", "Language", new { lang = "zh-CN" })"
+                       class="flex items-center justify-between gap-2
+              px-3 py-2.5 rounded-lg text-xs transition-colors
+              @(currentLang == "zh-CN"
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-700 hover:bg-slate-100")">
+
+                        <span class="flex items-center gap-2.5">
+                            <span class="flex items-center justify-center
+                         rounded-full w-6 h-6 bg-slate-100
+                         border border-slate-200
+                         font-mono font-bold text-[10px]">
+                                CN
+                            </span>
+                            <span class="font-medium">中文</span>
+                        </span>
+
+                        @if (currentLang == "zh-CN")
+                        {
+                            @Html.Icon("check", "w-4 h-4 shrink-0")
+                        }
+                    </a>
+
+                    <!-- Vietnamese -->
+                    <a href="@Url.Action("Change", "Language", new { lang = "vi-VN" })"
+                       class="flex items-center justify-between gap-2
+              px-3 py-2.5 rounded-lg text-xs transition-colors
+              @(currentLang == "vi-VN"
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-700 hover:bg-slate-100")">
+
+                        <span class="flex items-center gap-2.5">
+                            <span class="flex items-center justify-center
+                         rounded-full w-6 h-6 bg-slate-100
+                         border border-slate-200
+                         font-mono font-bold text-[10px]">
+                                VN
+                            </span>
+                            <span class="font-medium">Tiếng Việt</span>
+                        </span>
+
+                        @if (currentLang == "vi-VN")
+                        {
+                            @Html.Icon("check", "w-4 h-4 shrink-0")
+                        }
+                    </a>
+
+                    <!-- English -->
+                    <a href="@Url.Action("Change", "Language", new { lang = "en-US" })"
+                       class="flex items-center justify-between gap-2
+              px-3 py-2.5 rounded-lg text-xs transition-colors
+              @(currentLang == "en-US"
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-700 hover:bg-slate-100")">
+
+                        <span class="flex items-center gap-2.5">
+                            <span class="flex items-center justify-center
+                         rounded-full w-6 h-6 bg-slate-100
+                         border border-slate-200
+                         font-mono font-bold text-[10px]">
+                                EN
+                            </span>
+                            <span class="font-medium">English</span>
+                        </span>
+
+                        @if (currentLang == "en-US")
+                        {
+                            @Html.Icon("check", "w-4 h-4 shrink-0")
+                        }
+                    </a>
+
+                </div>
+            </div>
+        </div>
         <div class="flex flex-col items-center text-center">
             <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center shadow-sm text-blue-600 mb-4">
                 @Html.Icon("verified_user", "w-[36px] h-[36px] text-xl text-base shrink-0")
@@ -109,11 +231,6 @@
                 </div>
 
                 <div class="mt-5 pt-2">
-                    @*<button class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition duration-200 flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-                                id="login-btn"
-                                type="submit">
-                            <span class="">Log in</span>
-                        </button>*@
                     <button class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition duration-200 flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                             id="login-btn"
                             type="submit">
@@ -152,6 +269,7 @@
         </div>
     </div>
 </div>
+
 <script>
     const i18n = @Html.Raw(Json.Encode(new
              {
@@ -202,6 +320,40 @@
                  loadingIcon.classList.remove("hidden");
                  loginText.textContent = `${i18n.loggingIn}...`;
              });
-         }
+        }
+
+
+
+
+        const btn = document.getElementById("login-language-menu-btn");
+        const menu = document.getElementById("login-language-dropdown");
+        const arrow = document.getElementById("login-language-menu-arrow");
+        console.log(btn,menu, arrow)
+
+        if (!btn || !menu) return;
+
+        btn.addEventListener("click", function (e) {
+            console.log(e)
+            e.stopPropagation();
+
+            const isHidden = menu.classList.toggle("hidden");
+
+            btn.setAttribute("aria-expanded", !isHidden);
+
+            if (arrow) {
+                arrow.classList.toggle("rotate-180", !isHidden);
+            }
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add("hidden");
+                btn.setAttribute("aria-expanded", "false");
+
+                if (arrow) {
+                    arrow.classList.remove("rotate-180");
+                }
+            }
+        });
      });
 </script>

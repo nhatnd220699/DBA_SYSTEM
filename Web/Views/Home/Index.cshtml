@@ -8,7 +8,7 @@
     <!-- TOP KPI CARDS -->
     <div class="gap-3 grid grid-cols-2 lg:grid-cols-4" id="kpi-container">
         <!-- KPI 1: INCIDENT CRITICAL/HIGH -->
-        <div class="flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="critical_high">
+        <div class="hidden flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="critical_high">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Critical/@Language.High</span>
@@ -23,7 +23,7 @@
         </div>
 
         <!-- KPI 2: MEDIUM INCIDENT -->
-        <div class="flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="medium_low">
+        <div class="hidden flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="medium_low">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Medium/@Language.Low</span>
@@ -38,7 +38,7 @@
         </div>
 
         <!-- KPI 3: CAPACITY INCIDENT -->
-        <div class="flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8">
+        <div class="hidden flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Storage</span>
@@ -53,7 +53,7 @@
         </div>
 
         <!-- KPI 4: BACKUP -->
-        <div class="flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl p-5 lg:px-4 lg:py-8">
+        <div class="hidden flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl p-5 lg:px-4 lg:py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Backup</span>
@@ -66,6 +66,18 @@
                 @Html.Icon("cloud_done", "w-[24px] h-[24px] shrink-0")
             </div>
         </div>
+
+
+        @for (var i = 0; i < 4; i++)
+        {
+            <div class="flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl p-5 lg:px-4 lg:py-8 kpi-skeleton animate-pulse">
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center gap-1 mb-1 h-5 w-[60%] md:w-[40%] bg-gray-200 dark:bg-[#323d53] rounded-md"></div>
+                    <div class="h-8 w-[40%] md:h-10 md:w-[20%] bg-gray-200 dark:bg-[#323d53] rounded-md"></div>
+                </div>
+                <div class="flex justify-center items-center bg-gray-200 dark:bg-[#323d53] rounded-xl w-9 md:w-12 h-9 md:h-12 text-slate-500 dark:text-slate-400 shrink-0"></div>
+            </div>
+        }
     </div>
 
     <!-- ROW 1: INCIDENT DISTRIBUTION & DISK CAPACITY -->
@@ -88,7 +100,7 @@
                 </div>
 
                 <!-- 4 Subsystem Cards in a 2x2 Grid -->
-                <div class="grid grid-cols-2 auto-rows-fr flex-1 gap-3 pt-1">
+                <div class="grid grid-cols-2 auto-rows-fr flex-1 gap-3 pt-1 error-summary-container hidden">
                     <!-- Item 1: Stored Procedure Failures -->
                     <div class="cursor-pointer bg-slate-100 dark:bg-[#142033] h-full p-3.5 rounded-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between group"
                          id="error-summary-logs"
@@ -171,6 +183,27 @@
                             </div>
                         </div>
                     </div>
+
+                </div>
+
+                <div class="grid grid-cols-2 auto-rows-fr flex-1 gap-3 pt-1 animate-pulse flex flex-col justify-between error-summary-skeleton">
+                    @for (var i = 0; i < 4; i++)
+                    {
+                        <div class="bg-slate-100 dark:bg-[#142033] h-full p-3.5 rounded-md">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2 h-6 w-[50%] md:w-[20%] bg-gray-200 dark:bg-[#323d53] rounded-md">
+                                    <div class="flex item-center gap-2">
+                                        <span class="error-title font-sans font-medium text-sm text-slate-900 dark:text-white transition-colors">
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 flex items-center gap-2 bg-gray-200 dark:bg-[#323d53] h-8 w-[100%] md:w-[40%] rounded-md">
+                                    <span class="font-mono text-2xl font-bold tracking-tight text-slate-900 dark:text-white error-count"></span>
+                                    <span class="font-mono text-xs error-badge"></span>
+                                </div>
+                            </div>
+                        </div>
+                    }
                 </div>
             </div>
         </div>
@@ -202,13 +235,33 @@
                                     <th class="px-3 py-2.5 text-center">@Language.Reserved</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-xs divide-y divide-slate-200 dark:divide-[#142033]/40"></tbody>
+                            <tbody class="text-xs divide-y divide-slate-200 dark:divide-[#142033]/40">
+                                <tr>
+                                    <td colspan="5">
+                                        <div class="animate-pulse">
+                                            <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded mb-2"></div>
+
+                                            <div class="space-y-4">
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
                         </table>
                     </div>
                 </div>
             </div>
             <div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 -mx-4 mt-3 -mb-4 px-4 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
-                <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-cyan-700 dark:text-cyan-300 text-xs" id="total-tables-capacity">TOTAL CAPACITY (0 TABLES): 0 GB</span>
+                <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-cyan-700 dark:text-cyan-300 text-xs uppercase">
+                    @Language.TotalCapacity:
+                    <span id="total-tables-capacity">0 GB</span>
+                </span>
             </div>
         </div>
     </div>
@@ -268,7 +321,34 @@
                 </div>
 
                 <!-- Disks Cards -->
-                <div class="relative min-h-[190px]" id="storage-tab-panes"></div>
+                <div class="relative min-h-[190px]" id="storage-tab-panes">
+                    <div class="gap-3 grid grid-cols-1 md:grid-cols-3 storage-pane transition-opacity duration-300 opacity-100 opacity-100 disk-space-skeleton">
+                        @for (var i = 0; i < 3; i++)
+                        {
+                            <div class="flex flex-col justify-between bg-white dark:bg-[#121c2d] shadow-md p-3.5 rounded-xl animate-pulse space-y-4">
+                                <div class="flex flex-col items-center w-full text-center">
+                                    <div class="relative mb-2.5 w-full flex justify-center">
+                                        <div class="h-6 w-[20%] bg-gray-200  rounded-md"></div>
+                                    </div>
+
+                                    <div class="h-6 w-[40%] bg-gray-200 dark:bg-[#323d53] rounded-md"></div>
+                                </div>
+
+                                <div class="space-y-1.5 mt-3 w-full">
+                                    <div class="font-mono text-base flex justify-center">
+                                        <div class="h-6 w-[60%] bg-gray-200 dark:bg-[#323d53] rounded-md"></div>
+                                    </div>
+                                    <div class="h-6 w-full bg-gray-200 dark:bg-[#323d53] rounded-md">
+
+                                    </div>
+                                    <div class="pt-1 w-full flex justify-center">
+                                        <div class="h-6 w-[60%] bg-gray-200 dark:bg-[#323d53] rounded-md"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
             </div>
         </div>
         <!-- Col Right (7 cols): Always On AG Health Status -->
@@ -303,7 +383,24 @@
                                     <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.RedoRate</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-200 dark:divide-[#142033]/40 text-xs"></tbody>
+                            <tbody class="divide-y divide-slate-200 dark:divide-[#142033]/40 text-xs">
+                                <tr>
+                                    <td colspan="20">
+                                        <div class="animate-pulse">
+                                            <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded mb-2"></div>
+
+                                            <div class="space-y-4">
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -426,7 +523,7 @@
 
             <select id="backup-status-select"
                     class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 bg-white dark:bg-slate-700">
-                <option value="">--Select status--</option>
+                <option value="">--@Language.SelectStatus--</option>
                 <option value="OPEN">@Language.Open</option>
                 <option value="DOING">@Language.Doing</option>
                 <option value="DONE">@Language.Done</option>
@@ -509,7 +606,9 @@
                     noIncidentsMatchSeverity = Language.NoIncidentsMatchSeverity,
                     tryAdjustCategoryTabs = Language.TryAdjustCategoryTabs,
                     normal = Language.Normal,
-                    copied = Language.Copied
+                    copied = Language.Copied,
+                    selectStatus = Language.SelectStatus,
+                    switchedToStorageTelemetry = Language.SwitchedToStorageTelemetry
                 }));
     </script>
     <script type="module" src="@Url.Content("~/Scripts/custom/objects/index.js")"></script>
