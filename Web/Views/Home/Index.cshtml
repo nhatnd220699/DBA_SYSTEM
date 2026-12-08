@@ -8,7 +8,7 @@
     <!-- TOP KPI CARDS -->
     <div class="gap-3 grid grid-cols-2 lg:grid-cols-4" id="kpi-container">
         <!-- KPI 1: INCIDENT CRITICAL/HIGH -->
-        <div class="hidden flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="critical_high">
+        <div class="hidden kpi-item flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="critical_high">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Critical/@Language.High</span>
@@ -23,7 +23,7 @@
         </div>
 
         <!-- KPI 2: MEDIUM INCIDENT -->
-        <div class="hidden flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="medium_low">
+        <div class="hidden kpi-item flex justify-between items-center gap-3 cursor-pointer transition-all duration-200 hover:bg-slate-50 bg-white dark:hover:bg-[#162033] dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8" data-action="kpi-incident-details" data-severity="medium_low">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Medium/@Language.Low</span>
@@ -38,7 +38,7 @@
         </div>
 
         <!-- KPI 3: CAPACITY INCIDENT -->
-        <div class="hidden flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8">
+        <div class="hidden kpi-item flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl px-4 py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Storage</span>
@@ -53,7 +53,7 @@
         </div>
 
         <!-- KPI 4: BACKUP -->
-        <div class="hidden flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl p-5 lg:px-4 lg:py-8">
+        <div class="hidden kpi-item flex justify-between items-center gap-3 bg-white dark:bg-[#0e1726] rounded-xl shadow-xl p-5 lg:px-4 lg:py-8">
             <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1 mb-1">
                     <span class="font-mono font-semibold text-slate-600 dark:text-slate-400 text-sm uppercase tracking-wider">@Language.Backup</span>
@@ -608,7 +608,8 @@
                     normal = Language.Normal,
                     copied = Language.Copied,
                     selectStatus = Language.SelectStatus,
-                    switchedToStorageTelemetry = Language.SwitchedToStorageTelemetry
+                    switchedToStorageTelemetry = Language.SwitchedToStorageTelemetry,
+                    good = Language.Good
                 }));
     </script>
     <script type="module" src="@Url.Content("~/Scripts/custom/objects/index.js")"></script>

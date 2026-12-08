@@ -432,4 +432,7 @@
   <data name="TotalCapacity" xml:space="preserve">
     <value>Total capcaity</value>
   </data>
+  <data name="Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
 </root>

@@ -432,4 +432,7 @@
   <data name="TotalCapacity" xml:space="preserve">
     <value>总容量</value>
   </data>
+  <data name="Good" xml:space="preserve">
+    <value>好</value>
+  </data>
 </root>

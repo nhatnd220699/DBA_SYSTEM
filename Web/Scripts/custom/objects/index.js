@@ -198,12 +198,12 @@ async function getKpis() {
         console.error(err);
         Toast.error('Unable to load KPI summary');
     } finally {
-        document.querySelectorAll('#kpi-container > div').forEach(kpiItem => {
-            if (kpiItem.classList.contains('hidden')) {
-                kpiItem.classList.remove('hidden');
-            } else {
-                kpiItem.classList.add('hidden');
-            }
+        document.querySelectorAll('#kpi-container > .kpi-item').forEach(kpiItem => {
+            kpiItem.classList.remove('hidden');
+        });
+
+        document.querySelectorAll('#kpi-container > .kpi-skeleton').forEach(kpiSkeleton => {
+            kpiSkeleton.classList.add('hidden');
         });
     }
 }
@@ -536,21 +536,30 @@ function formatHealthLevel(health, message = '') {
     const value = String(health || '').toUpperCase();
 
     const styles = {
-        HEALTHY: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
-        OK: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
-        PARTIALLY_HEALTHY: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
-        NOT_HEALTHY: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
-        CRITICAL: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
-        WARNING: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
+        //HEALTHY: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
+        //PARTIALLY_HEALTHY: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400',
+        //NOT_HEALTHY: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400',
+        OK: {
+            text: i18n.good,
+            class: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
+        },
+        CRITICAL: {
+            text: i18n.critical,
+            class: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400'
+        },
+        WARNING: {
+            text: i18n.warning,
+            class: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400'
+        },
     };
 
     const isHealthy = ['HEALTHY', 'OK'].includes(value);
 
     const badge = `
-        <span class="inline-block px-2 py-0.5 rounded font-bold text-[11px] ${!isHealthy ? 'underline' : ''} ${styles[value] ||
+        <span class="inline-block px-2 py-0.5 rounded font-bold text-[11px] ${!isHealthy ? 'underline' : ''} ${styles[value].class ||
         'bg-slate-200/20 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300'
         }">
-            ${health || '-'}
+            ${styles[value].text || '-'}
         </span>
     `;
 
@@ -719,6 +728,8 @@ function renderIncidentDetailByCategory(data, state) {
         return;
     }
 
+    console.log(data)
+
     const table = document.createElement('table');
     table.id = 'tbl-incident-details-by-category';
     table.className = `min-w-full border-collapse text-sm text-left text-gray-700 dark:text-gray-300`;
@@ -843,6 +854,9 @@ function renderIncidentDetailByCategory(data, state) {
                         </span>
                     `;
                 }
+            },
+            transdatetime: {
+                title: 'Created At'
             },
             system_name: {
                 title: i18n.systemName
@@ -1722,9 +1736,13 @@ async function handleCopy(btn) {
     Toast.success(`${i18n.copied}: ${text.substring(0, 42)}...`, { position: 'bottom-right', duration: 1500 });
     const icon = btn.querySelector('.icon');
 
-    btn.innerHTML = renderIcon('check', 'w-[16px] h-[16px] text-emerald-700 dark:text-emerald-400');
+    //Copied
+    btn.innerHTML = `${renderIcon('check', 'w-[16px] h-[16px] text-emerald-700 dark:text-emerald-400')}
+    <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">${i18n.copied}</span>`;
+
+    //Reset copy
     setTimeout(() => {
-        btn.innerHTML = renderIcon('content_copy', ' w-[16px] h-[16px]');
+        btn.innerHTML = `${renderIcon('content_copy', ' w-[16px] h-[16px]')} <span class="font-mono text-[10px]">${i18n.copy}</span>`;
     }, 1800);
 }
 

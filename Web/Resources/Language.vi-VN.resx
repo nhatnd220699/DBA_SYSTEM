@@ -432,4 +432,7 @@
   <data name="TotalCapacity" xml:space="preserve">
     <value>Tổng dung lượng</value>
   </data>
+  <data name="Good" xml:space="preserve">
+    <value>Tốt</value>
+  </data>
 </root>
