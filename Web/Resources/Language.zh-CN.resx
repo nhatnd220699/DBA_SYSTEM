@@ -435,4 +435,37 @@
   <data name="Good" xml:space="preserve">
     <value>好</value>
   </data>
+  <data name="StatusDetails" xml:space="preserve">
+    <value>状态详情</value>
+  </data>
+  <data name="StatusOverview" xml:space="preserve">
+    <value>状态概览</value>
+  </data>
+  <data name="ServerStatusOverview" xml:space="preserve">
+    <value>服务器状态概览</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Analyzing" xml:space="preserve">
+    <value>正在分析</value>
+  </data>
+  <data name="CpuStatus" xml:space="preserve">
+    <value>CPU 状态</value>
+  </data>
+  <data name="MemoryStatus" xml:space="preserve">
+    <value>内存状态</value>
+  </data>
+  <data name="DiskStatus" xml:space="preserve">
+    <value>磁盘状态</value>
+  </data>
+  <data name="TopProblematicSQL" xml:space="preserve">
+    <value>问题 SQL 排行</value>
+  </data>
+  <data name="WaitTime" xml:space="preserve">
+    <value>等待时间</value>
+  </data>
+  <data name="Latency" xml:space="preserve">
+    <value>延迟</value>
+  </data>
 </root>

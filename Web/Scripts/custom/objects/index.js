@@ -20,7 +20,8 @@ const STEP = Object.freeze({
     DISK_SPACE_STATUS: 'Get_DiskSpace_Status',
     INCIDENT_DETAIL: 'Get_Incident_Detail',
     UPDATE_INCIDENT_STATUS: 'Update_Incident_Status',
-    UPDATE_DBBACKUP_STATUS: 'Update_DBBackup_Status'
+    UPDATE_DBBACKUP_STATUS: 'Update_DBBackup_Status',
+    GET_DPA_DATA: 'Get_Dpa_Data'
 });
 
 const CATEGORY_STEP = Object.freeze({
@@ -48,7 +49,7 @@ function parseApiData(result, fallback = null) {
     }
 
     try {
-        return JSON.parse(result.data);
+        return JSON.parse(result.data); 
     } catch (error) {
         console.error(
             'Invalid API response:',
@@ -967,6 +968,246 @@ function renderIncidentDetailByCategory(data, state) {
     root.appendChild(table);
 }
 
+const STATUS_CONFIG = {
+    NORMAL: {
+        label: i18n.normal,
+        iconBg: "bg-emerald-600 dark:bg-emerald-500",
+        textColor: "text-emerald-700 dark:text-emerald-400",
+        borderColor: "border-emerald-200 dark:border-emerald-800",
+        cardBg: "bg-white dark:bg-[#121c2d]",
+        icon: "check",
+        dividerBorderBg: "border-emerald-100 dark:border-emerald-800"
+    },
+    WARNING: {
+        label: i18n.warning,
+        iconBg: "bg-amber-500 dark:bg-amber-500",
+        textColor: "text-amber-800 dark:text-amber-400",
+        borderColor: "border-amber-200 dark:border-amber-800",
+        cardBg: "bg-amber-50/40 dark:bg-amber-950/30",
+        icon: "warning",
+        dividerBorderBg: "border-amber-100"
+    },
+    CRITICAL: {
+        label: i18n.critical,
+        iconBg: "bg-red-600 dark:bg-red-500",
+        textColor: "text-red-700 dark:text-red-400",
+        borderColor: "border-red-200 dark:border-red-800",
+        cardBg: "bg-red-50/40 dark:bg-red-950/30",
+        icon: "warning",
+        dividerBorderBg: "border-red-100"
+    },
+    UNKNOWN: {
+        label: i18n.unknown,
+        iconBg: "bg-slate-400 dark:bg-slate-600",
+        textColor: "text-slate-600 dark:text-slate-400",
+        borderColor: "border-slate-200 dark:border-slate-700",
+        cardBg: "bg-slate-50 dark:bg-slate-900",
+        icon: "unknown",
+        dividerBorderBg: "border-slate-100"
+    }
+};
+
+const ICONS = {
+    check: `
+        <svg class="h-4 w-4" fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"/>
+        </svg>
+    `,
+    warning: `
+        <svg class="h-4 w-4" fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 9v3.75m0 3.75h.008v.008H12v-.008z"/>
+        </svg>
+    `,
+    unknown: `
+        <svg class="h-4 w-4" fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 6v6m0 4h.01"/>
+        </svg>
+    `
+};
+
+
+const ALL_STATUS_CLASSES = [
+    ...new Set(
+        Object.values(STATUS_CONFIG).flatMap(config =>
+            [
+                config.iconBg,
+                config.textColor,
+                config.borderColor,
+                config.cardBg
+            ].flatMap(value => value.split(/\s+/))
+        )
+    )
+];
+
+function updateMonitorCard(type, data, primary, secondary) {
+    const card = document.querySelector(`[data-monitor="${type}"]`);
+    if (!card) return;
+
+    const status = data?.[`${type}_status`] ?? "UNKNOWN";
+    const config = STATUS_CONFIG[String(status).toUpperCase()]
+        ?? STATUS_CONFIG.UNKNOWN;
+
+    const icon = card.querySelector('[data-role="icon"]');
+    const statusText = card.querySelector('[data-role="status"]');
+    const primaryText = card.querySelector('[data-role="left"]');
+    const secondaryText = card.querySelector('[data-role="right"]');
+    const dividerBot = card.querySelector('[data-role="divider-bot"]');
+    const dividerTop = card.querySelector('[data-role="divider-top"]');
+
+    //// Reset màu cũ
+    //card.classList.remove(
+    //    "border-slate-200", "border-emerald-200",
+    //    "border-amber-200", "border-red-200",
+    //    "bg-white", "bg-amber-50/40", "bg-red-50/40"
+    //);
+
+    //card.classList.add(config.borderColor, config.cardBg);
+
+    //icon.className = `flex h-8 w-8 items-center justify-center rounded-full text-white ${config.iconBg}`;
+    //icon.innerHTML = ICONS[config.icon];
+
+    //statusText.className = `text-sm font-semibold tabular-nums ${config.textColor}`;
+    //statusText.textContent = config.label;
+
+    // Xóa màu trạng thái cũ
+    card.classList.remove(...ALL_STATUS_CLASSES);
+    icon.classList.remove(...ALL_STATUS_CLASSES);
+    statusText.classList.remove(...ALL_STATUS_CLASSES);
+
+    // Thêm màu trạng thái mới, bao gồm dark theme
+    card.classList.add(
+        ...config.borderColor.split(" "),
+        ...config.cardBg.split(" ")
+    );
+
+    icon.classList.add(
+        ...config.iconBg.split(" ")
+    );
+
+    statusText.classList.add(
+        ...config.textColor.split(" ")
+    );
+
+    icon.innerHTML = ICONS[config.icon];
+    statusText.textContent = config.label;
+
+    primaryText.textContent = primary;
+    secondaryText.textContent = secondary;
+
+    dividerBot.className = `border-b pb-2 text-center ${config.dividerBorderBg}`;
+    dividerTop.className = `flex items-center justify-between border-t pt-2 text-xs text-slate-500 dark:text-slate-300 tabular-nums ${config.dividerBorderBg}`;
+}
+
+function formatMetric(value, unit = "") {
+    if (value === null || value === undefined || value === "") {
+        return "--";
+    }
+
+    const number = Number(value);
+
+    return Number.isFinite(number)
+        ? `${number}${unit}`
+        : "--";
+}
+
+/**
+ * Cập nhật Top SQL
+ */
+function updateTopSQL(data) {
+
+    const card = document.querySelector('[data-monitor="top_sql"]');
+    if (!card) return;
+
+    const badge = card.querySelector('[data-role="sql-badge"]');
+    const time = card.querySelector('[data-role="sql-time"]');
+    const wait = card.querySelector('[data-role="sql-wait"]');
+    const name = card.querySelector('[data-role="sql-name"]');
+    const type = card.querySelector('[data-role="sql-type"]');
+
+    const seconds = Number(data?.top_sql_wait_seconds);
+    const hasTime = data?.top_sql_wait_seconds != null
+        && Number.isFinite(seconds)
+        && seconds >= 0;
+
+    const procedure = data?.top_sql_procedure || "--";
+    const waitType = data?.top_sql_wait_type || "--";
+
+    // Ngưỡng màu chỉ dùng để minh họa, không phải trạng thái từ API
+    let badgeColor = "bg-slate-500";
+
+    if (hasTime) {
+        if (seconds >= 60) {
+            badgeColor = "bg-red-700";
+        } else if (seconds >= 30) {
+            badgeColor = "bg-amber-500";
+        } else {
+            badgeColor = "bg-emerald-600";
+        }
+    }
+
+    badge.className =
+        `my-2 flex flex-col items-center justify-center rounded px-3 py-2.5 text-center text-white ${badgeColor}`;
+
+    time.textContent = hasTime ? `${seconds}s` : "--";
+    wait.textContent = hasTime ? i18n.waitTime : i18n.noData;
+
+    name.textContent = procedure;
+    name.title = procedure;
+
+    type.textContent = waitType;
+    type.title = waitType;
+}
+
+async function getDpaStatus() {
+    try {
+        const params = buildApiParams(STEP.GET_DPA_DATA, { Dept: dept, Tab: "Main" });
+        const result = await ApiClient.post(API_ENDPOINT, params);
+        let data = parseApiData(result, []);
+
+        console.log(data)
+
+        document.getElementById('database-name-badge').innerHTML = data.server_name || "SERVER_NAME";
+
+        updateMonitorCard(
+            "cpu",
+            data?.cpu,
+            `Avg: ${formatMetric(data?.cpu?.cpu_avg)}`,
+            `Max: ${formatMetric(data?.cpu?.cpu_max)}`
+        );
+
+        updateMonitorCard(
+            "memory",
+            data?.memory,
+            `Avg: ${formatMetric(data?.memory?.memory_avg, "")}`,
+            `Max: ${formatMetric(data?.memory?.memory_max, "")}`
+        );
+
+        updateMonitorCard(
+            "disk",
+            data?.disk,
+            `${i18n.latency}(R): ${formatMetric(data?.disk?.disk_read_latency_max, "")}`,
+            `${i18n.latency}(W): ${formatMetric(data?.disk?.disk_write_latency_max, "")}`
+        );
+
+        updateTopSQL(data?.top_sql);
+        
+    } catch (err) {
+        console.error(err.message);
+    }
+}
+
 async function getIncidentDetailByKpi() {
     try {
         const params = buildApiParams(STEP.INCIDENT_DETAIL, { Dept: dept, Language: String(currentLanguage) ?? null });
@@ -1811,7 +2052,6 @@ function handleSwitchStorageSever(tab) {
     if (!serverKey) return;
 
     const server = storageServers.find(item => item.server_ip === serverKey.replace(/_/g, '.'));
-    console.log(server)
 
     // 1. Update Bootstrap Tabs styling
     const tabButtons = document.querySelectorAll('.storage-server-tab');
@@ -1860,6 +2100,42 @@ function handleSwitchStorageSever(tab) {
 
     //showToast('Switched to storage telemetry of ' + server.server_name + ' (' + server.server_ip + ')', 'info', 1000);
     Toast.info(i18n.switchedToStorageTelemetry.replace('{0}', server.server_name).replace('{1}', server.server_ip), { position: 'bottom-right' })
+}
+
+function handleSwitchStatusItem(tab) {
+    const key = tab?.dataset.key;
+    if (!key) return;
+
+    // 1. Update Bootstrap Tabs styling
+    const tabButtons = document.querySelectorAll('.status-tab');
+    tabButtons.forEach((btn) => {
+        btn.setAttribute('aria-selected', 'false');
+        btn.className =
+            'status-tab flex items-center gap-2 py-2 px-3 text-slate-600 dark:text-slate-400 border-b-2 border-transparent dark:border-transparent transition-all hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 font-medium group';
+    });
+
+    const activeBtn = document.getElementById('tab-btn-' + key);
+    if (activeBtn) {
+        activeBtn.setAttribute('aria-selected', 'true');
+        activeBtn.className =
+            'status-tab flex items-center gap-2 py-2 px-3 text-cyan-700 dark:text-cyan-300 border-b-2 border-cyan-300 dark:border-cyan-400 font-semibold transition-all hover:text-slate-900 dark:hover:text-white group';
+    }
+
+    // 3. Switch Disk Storage Panes with smooth fade transition
+    const panes = document.querySelectorAll('.status-pane');
+    panes.forEach((pane) => {
+        pane.classList.add('hidden', 'opacity-0');
+        pane.classList.remove('opacity-100');
+    });
+
+    const activePane = document.getElementById('pane-' + key);
+    if (activePane) {
+        activePane.classList.remove('hidden');
+        setTimeout(() => {
+            activePane.classList.add('opacity-100');
+            activePane.classList.remove('opacity-0');
+        }, 20);
+    }
 }
 
 function handleExpandAll() {
@@ -2339,6 +2615,9 @@ async function handleClick(e) {
         case 'switch-storage-server':
             handleSwitchStorageSever(actionEl);
             break;
+        case 'switch-status-item':
+            handleSwitchStatusItem(actionEl);
+            break;
         case 'expand-all':
             handleExpandAll(actionEl);
             break;
@@ -2407,7 +2686,7 @@ async function handleClick(e) {
 }
 
 document.addEventListener('DOMContentLoaded', async function () {
-    const REFRESH_INTERVAL = 120 * 60 * 1000;
+    const REFRESH_INTERVAL = 5 * 60 * 1000;
     let isRefreshing = false;
 
     async function refreshDashboard() {
@@ -2421,6 +2700,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             await Promise.allSettled([
                 getKpis(),
                 getErrorSummary(),
+                getDpaStatus(),
                 getAlwaysOnStatus(),
                 getLargeTable(),
                 getDiskSpace(),
@@ -2444,6 +2724,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.getElementById('kpi-container')?.addEventListener('click', handleClick);
     document.getElementById('error-summary')?.addEventListener('click', handleClick);
     document.getElementById('san-server-tabs')?.addEventListener('click', handleClick);
+    document.getElementById('status-tabs')?.addEventListener('click', handleClick);
     document.getElementById('error-modal')?.addEventListener('click', handleClick);
     document.getElementById('backup-status-modal')?.addEventListener('click', handleClick);
 

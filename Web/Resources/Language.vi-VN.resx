@@ -435,4 +435,37 @@
   <data name="Good" xml:space="preserve">
     <value>Tốt</value>
   </data>
+  <data name="StatusDetails" xml:space="preserve">
+    <value>Chi tiết trạng thái</value>
+  </data>
+  <data name="StatusOverview" xml:space="preserve">
+    <value>Tổng quan trạng thái</value>
+  </data>
+  <data name="ServerStatusOverview" xml:space="preserve">
+    <value>Tổng quan trạng thái máy chủ</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Không xác định</value>
+  </data>
+  <data name="Analyzing" xml:space="preserve">
+    <value>Đang phân tích</value>
+  </data>
+  <data name="CpuStatus" xml:space="preserve">
+    <value>Tình trạng CPU</value>
+  </data>
+  <data name="MemoryStatus" xml:space="preserve">
+    <value>Tình trạng bộ nhớ</value>
+  </data>
+  <data name="DiskStatus" xml:space="preserve">
+    <value>Tình trạng ổ cứng</value>
+  </data>
+  <data name="TopProblematicSQL" xml:space="preserve">
+    <value>Top SQL gây vấn đề</value>
+  </data>
+  <data name="WaitTime" xml:space="preserve">
+    <value>Thời gian chờ</value>
+  </data>
+  <data name="Latency" xml:space="preserve">
+    <value>Độ trễ</value>
+  </data>
 </root>

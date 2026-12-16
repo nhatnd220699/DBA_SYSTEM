@@ -106,6 +106,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Analyzing.
+        /// </summary>
+        public static string Analyzing {
+            get {
+                return ResourceManager.GetString("Analyzing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Auto failover.
         /// </summary>
         public static string AutoFailover {
@@ -241,6 +250,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to CPU status.
+        /// </summary>
+        public static string CpuStatus {
+            get {
+                return ResourceManager.GetString("CpuStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Created at.
         /// </summary>
         public static string CreatedAt {
@@ -309,6 +327,15 @@ namespace Web.Resources {
         public static string Disk {
             get {
                 return ResourceManager.GetString("Disk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disk Status.
+        /// </summary>
+        public static string DiskStatus {
+            get {
+                return ResourceManager.GetString("DiskStatus", resourceCulture);
             }
         }
         
@@ -520,6 +547,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Latency.
+        /// </summary>
+        public static string Latency {
+            get {
+                return ResourceManager.GetString("Latency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Level.
         /// </summary>
         public static string Level {
@@ -588,6 +624,15 @@ namespace Web.Resources {
         public static string Medium {
             get {
                 return ResourceManager.GetString("Medium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Memory Status.
+        /// </summary>
+        public static string MemoryStatus {
+            get {
+                return ResourceManager.GetString("MemoryStatus", resourceCulture);
             }
         }
         
@@ -799,6 +844,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Server Status Overview.
+        /// </summary>
+        public static string ServerStatusOverview {
+            get {
+                return ResourceManager.GetString("ServerStatusOverview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Severity.
         /// </summary>
         public static string Severity {
@@ -867,6 +921,24 @@ namespace Web.Resources {
         public static string Status {
             get {
                 return ResourceManager.GetString("Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  Status Details.
+        /// </summary>
+        public static string StatusDetails {
+            get {
+                return ResourceManager.GetString("StatusDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status overview.
+        /// </summary>
+        public static string StatusOverview {
+            get {
+                return ResourceManager.GetString("StatusOverview", resourceCulture);
             }
         }
         
@@ -943,6 +1015,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Top Problematic SQL.
+        /// </summary>
+        public static string TopProblematicSQL {
+            get {
+                return ResourceManager.GetString("TopProblematicSQL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Total capcaity.
         /// </summary>
         public static string TotalCapacity {
@@ -966,6 +1047,15 @@ namespace Web.Resources {
         public static string TryAdjustCategoryTabs {
             get {
                 return ResourceManager.GetString("TryAdjustCategoryTabs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown.
+        /// </summary>
+        public static string Unknown {
+            get {
+                return ResourceManager.GetString("Unknown", resourceCulture);
             }
         }
         
@@ -1002,6 +1092,15 @@ namespace Web.Resources {
         public static string ViewDetail {
             get {
                 return ResourceManager.GetString("ViewDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wait Time.
+        /// </summary>
+        public static string WaitTime {
+            get {
+                return ResourceManager.GetString("WaitTime", resourceCulture);
             }
         }
         

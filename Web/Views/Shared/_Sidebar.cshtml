@@ -6,8 +6,9 @@
     <div class="flex flex-col h-full overflow-hidden">
         <div class="flex justify-between items-center dark:bg-[#0a1220] shadow-sm px-4 h-14">
             <div class="flex items-center gap-2">
-                @Html.Icon("borg", "w-[28px] h-[28px] shrink-0")
-                <span class="font-mono font-bold dark:text-white text-xs uppercase tracking-wider">Database Monitoring Center</span>
+                @*@Html.Icon("borg", "w-[28px] h-[28px] shrink-0")*@
+                <img src="@Url.Content("~/Content/images/favicon/robot.svg")" style="width: 24px; height: 24px;" />
+                <span class="font-mono font-bold dark:text-white text-xs uppercase tracking-wider">@Language.AIDBAAgent</span>
             </div>
             <button class="hover:bg-[#121c2d] p-1 rounded-lg text-slate-400 hover:text-white"
                     id="sidebar-close-btn">

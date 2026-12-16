@@ -435,4 +435,37 @@
   <data name="Good" xml:space="preserve">
     <value>Good</value>
   </data>
+  <data name="StatusDetails" xml:space="preserve">
+    <value> Status Details</value>
+  </data>
+  <data name="StatusOverview" xml:space="preserve">
+    <value>Status overview</value>
+  </data>
+  <data name="ServerStatusOverview" xml:space="preserve">
+    <value>Server Status Overview</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Analyzing" xml:space="preserve">
+    <value>Analyzing</value>
+  </data>
+  <data name="CpuStatus" xml:space="preserve">
+    <value>CPU status</value>
+  </data>
+  <data name="MemoryStatus" xml:space="preserve">
+    <value>Memory Status</value>
+  </data>
+  <data name="DiskStatus" xml:space="preserve">
+    <value>Disk Status</value>
+  </data>
+  <data name="TopProblematicSQL" xml:space="preserve">
+    <value>Top Problematic SQL</value>
+  </data>
+  <data name="WaitTime" xml:space="preserve">
+    <value>Wait Time</value>
+  </data>
+  <data name="Latency" xml:space="preserve">
+    <value>Latency</value>
+  </data>
 </root>

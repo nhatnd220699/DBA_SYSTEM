@@ -1,0 +1,4 @@
+{
+  "success": true,
+  "data": "{\"server_name\" : \"QMH-CR-DB01\", \"cpu\" : {\"cpu_avg\":5.0000,\"cpu_max\":21.0000,\"cpu_status\":\"NORMAL\"}, \"memory\" : {\"memory_avg\":43.0000,\"memory_max\":43.0000,\"memory_status\":\"NORMAL\"}, \"disk\" : {\"disk_read_latency_avg\":0.0000,\"disk_read_latency_max\":3.0000,\"disk_write_latency_avg\":0.0000,\"disk_write_latency_max\":0.0000,\"disk_status\":\"NORMAL\"}, \"top_sql\" : {\"top_sql_procedure\":\"PAL_Module.dbo.ATPortal\",\"top_sql_wait_seconds\":60.0000,\"top_sql_wait_type\":\"Memory/CPU\"}}"
+}

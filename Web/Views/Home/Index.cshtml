@@ -90,7 +90,7 @@
                         <div class="flex justify-between items-center mb-3">
                             <div class="flex items-center gap-2">
                                 @*<span class="text-slate-900 dark:text-slate-100 text-base md:text-lg material-symbols-outlined">monitoring</span>*@
-                                @Html.Icon("monitoring", "w-[18px] h-[18px] md:text-lg shrink-0")
+                                @Html.Icon("monitoring", "w-[20px] h-[20px] md:text-lg shrink-0")
                                 <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
                                     @Language.ErrorsSummary
                                 </h2>
@@ -212,57 +212,144 @@
             <div>
                 <div class="flex justify-between items-center flex-wrap sm:flex-nowrap mb-3">
                     <div class="flex items-center gap-2">
-                        @Html.Icon("table_rows", "w-[18px] h-[18px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
+                        @Html.Icon("server_outline", "w-[20px] h-[20px] text-slate-900 dark:text-slate-100")
                         <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
-                            @Language.LargeTables (&ge; 2.5M)
+                            @Language.ServerStatusOverview
                         </h2>
-                    </div>
-                    <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
-                        <span class="uppercase">@Language.LargeTables:</span>
-                        <span id="table-large-badge"></span>
-                    </span>
-                </div>
-                <div class="rounded-lg overflow-hidden">
-                    <!--bg-[#142033]-->
-                    <div class="max-h-[300px] overflow-y-auto snap-mandatory snap-y">
-                        <table class="w-full font-mono text-xs text-left text-slate-800 dark:text-slate-200" id="table-large">
-                            <thead class="top-0 z-10 sticky">
-                                <tr class="bg-slate-100 dark:bg-[#0a1220] text-slate-600 dark:text-slate-400 text-xs uppercase">
-                                    <th class="px-3 py-2.5">@Language.TableName</th>
-                                    <th class="px-3 py-2.5">@Language.Database</th>
-                                    <th class="px-3 py-2.5">@Language.TotalRows</th>
-                                    <th class="px-3 py-2.5">@Language.Level</th>
-                                    <th class="px-3 py-2.5 text-center">@Language.Reserved</th>
-                                </tr>
-                            </thead>
-                            <tbody class="text-xs divide-y divide-slate-200 dark:divide-[#142033]/40">
-                                <tr>
-                                    <td colspan="5">
-                                        <div class="animate-pulse">
-                                            <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded mb-2"></div>
 
-                                            <div class="space-y-4">
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <span class="rounded bg-slate-100 dark:bg-slate-300 px-2 py-0.5 text-xs font-medium text-slate-600" id="database-name-badge">SERVER_NAME</span>
+                    </div>
+                    @*<span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
+                            <span class="uppercase">@Language.LargeTables:</span>
+                            <span id="table-large-badge"></span>
+                        </span>*@
+                </div>
+                <div class="rounded-lg">
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        <!-- CPU -->
+                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="cpu">
+                            <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.CpuStatus</span>
+                            </div>
+                            <div class="my-3 flex flex-col items-center gap-1.5 text-center">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
+                                    <svg class="h-4 w-4" fill="none"
+                                         viewBox="0 0 24 24"
+                                         stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M12 6v6m0 4h.01" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-semibold text-slate-800 tabular-nums" data-role="status">@Language.Analyzing...</p>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs text-slate-500 dark:text-slate-300 tabular-nums" data-role="divider-top">
+                                <span data-role="left">---</span>
+                                <span data-role="right">---</span>
+                            </div>
+                        </div>
+
+                        <!-- Bộ nhớ -->
+                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="memory">
+                            <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.MemoryStatus</span>
+                            </div>
+                            <div class="my-3 flex flex-col items-center gap-1.5 text-center">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
+                                    <svg class="h-4 w-4" fill="none"
+                                         viewBox="0 0 24 24"
+                                         stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M12 6v6m0 4h.01" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-semibold text-slate-800 tabular-nums" data-role="status">@Language.Analyzing...</p>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs text-slate-500 dark:text-slate-300 tabular-nums" data-role="divider-top">
+                                <span data-role="left">---</span>
+                                <span data-role="right">---</span>
+                            </div>
+                        </div>
+
+                        <!-- Ổ cứng -->
+                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="disk">
+                            <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.DiskStatus</span>
+                            </div>
+                            <div class="my-3 flex flex-col items-center gap-1.5 text-center">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
+                                    <svg class="h-4 w-4" fill="none"
+                                         viewBox="0 0 24 24"
+                                         stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M12 6v6m0 4h.01" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm font-semibold text-slate-800 tabular-nums" data-role="status">@Language.Analyzing...</p>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs text-slate-500 dark:text-slate-300 tabular-nums" data-role="divider-top">
+                                <span data-role="left">---</span>
+                                <span data-role="right">---</span>
+                            </div>
+                        </div>
+
+                        <!-- Top SQL gây vấn đề -->
+                        @*<div class="flex flex-col justify-between rounded-md border border-red-200 bg-white p-3.5" data-monitor="top-sql">
+                            <div class="border-b border-slate-100 pb-2 text-center">
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-600">Top SQL gây vấn đề</span>
+                            </div>
+                            <div class="my-2 flex flex-col items-center justify-center rounded bg-red-700 px-3 py-2.5 text-center text-white"  data-role="sql-badge">
+                                <span class="text-2xl font-bold leading-none tabular-nums" data-role="sql-time">3</span>
+                                <span class="mt-1 text-xs font-medium text-red-100" data-role="sql-status">truy vấn chậm (&gt; 2s)</span>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs">
+                                <span class="truncate font-mono text-slate-600" data-role="sql-name" title="SELECT * FROM dbo.Orders WHERE...">SELECT * FROM dbo.Orders...</span>
+                                <span class="ml-2 shrink-0 font-semibold text-red-700 tabular-nums" data-role="sql-type">4.2s</span>
+                            </div>
+                        </div>*@
+
+                        <div data-monitor="top_sql" class="flex flex-col justify-between rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121c2d] p-3.5">
+                            <div class="border-b border-slate-100 dark:border-slate-700 pb-2 text-center">
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.TopProblematicSQL</span>
+                            </div>
+
+                            <div class="my-2 flex flex-col items-center justify-center rounded bg-slate-500 px-3 py-2.5 text-center text-white"
+                                 data-role="sql-badge">
+
+                                <span data-role="sql-time"
+                                      class="text-2xl font-bold leading-none tabular-nums">
+                                    --
+                                </span>
+
+                                <span data-role="sql-wait"
+                                      class="mt-1 text-xs font-medium">
+                                    Đang xác định...
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700 pt-2 text-xs">
+                                <span data-role="sql-name"
+                                      class="min-w-0 truncate font-mono text-slate-600 dark:text-slate-300">
+                                    --
+                                </span>
+
+                                <span data-role="sql-type"
+                                      class="shrink-0 font-semibold text-slate-600 dark:text-slate-400">
+                                    --
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 -mx-4 mt-3 -mb-4 px-4 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
-                <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-cyan-700 dark:text-cyan-300 text-xs uppercase">
-                    @Language.TotalCapacity:
-                    <span id="total-tables-capacity">0 GB</span>
-                </span>
-            </div>
+            @*<div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 -mx-4 mt-3 -mb-4 px-4 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
+                    <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-cyan-700 dark:text-cyan-300 text-xs uppercase">
+                        @Language.TotalCapacity:
+                        <span id="total-tables-capacity">0 GB</span>
+                    </span>
+                </div>*@
         </div>
     </div>
 
@@ -273,7 +360,7 @@
             <div>
                 <div class="flex justify-between items-center mb-3">
                     <div class="flex items-center gap-2">
-                        @Html.Icon("hard_drive", "w-[18px] h-[18px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
+                        @Html.Icon("hard_drive", "w-[20px] h-[20px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
                         <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
                             @Language.StorageUtilization
                         </h2>
@@ -356,64 +443,174 @@
             <div>
                 <div class="flex justify-between flex-wrap sm:flex-nowrap items-center mb-3">
                     <div class="flex items-center gap-2">
-                        @Html.Icon("sync_alt", "w-[18px] h-[18px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
+                        @Html.Icon("borg", "w-[20px] h-[20px] text-slate-900 dark:text-slate-100 text-base md:text-lg shrink-0")
                         <h2 class="font-sans font-semibold text-slate-900 dark:text-slate-100 text-sm md:text-base capitalize">
-                            @Language.AlwaysOnAGHealth
+                            @Language.StatusOverview
                         </h2>
                     </div>
-                    <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
-                        <span class="uppercase">@Language.Replica:</span>
-                        <span id="alwayson-badge"></span>
-                    </span>
+                    @*<span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
+                            <span class="uppercase">@Language.Replica:</span>
+                            <span id="alwayson-badge"></span>
+                        </span>*@
                 </div>
-                <div class="bg-slate-50 dark:bg-[#0a1220]/70 rounded-lg overflow-hidden">
-                    <div class="max-h-[300px] overflow-y-auto snap-mandatory snap-y">
-                        <table class="w-full font-mono text-xs text-left text-slate-800 dark:text-slate-200" id="table-alwayson">
-                            <thead class="top-0 z-10 sticky bg-slate-100 dark:bg-[#09101c] text-xs text-slate-600 dark:text-slate-400 uppercase tracking-wider">
-                                <tr>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.Database</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.ReplicaServer</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.Role</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.Connection</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap">@Language.SyncState</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-center">@Language.Health</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.LogQueue</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.RedoQueue</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.Log_Rate</th>
-                                    <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.RedoRate</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200 dark:divide-[#142033]/40 text-xs">
-                                <tr>
-                                    <td colspan="20">
-                                        <div class="animate-pulse">
-                                            <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded mb-2"></div>
 
-                                            <div class="space-y-4">
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                                <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <div class="bg-slate-50 dark:bg-[#0a1220]/70 rounded-lg">
+
+                    <ul class="flex flex-row flex-nowrap overflow-x-auto text-xs font-mono gap-2 sm:gap-4"
+                        id="status-tabs" role="tablist">
+                        <li role="presentation" class="shrink-0">
+                            <button type="button"
+                                    role="tab"
+                                    aria-selected="true"
+                                    class="status-tab flex items-center gap-1.5 py-2 px-3 border-b-2 text-cyan-700 dark:text-cyan-300 border-cyan-300 dark:border-cyan-400 hover:text-slate-900 dark:hover:text-white font-semibold transition-all group"
+                                    data-action="switch-status-item"
+                                    data-key="alwayson"
+                                    id="tab-btn-alwayson">
+                                <span class="font-mono font-medium tracking-tight flex items-center justify-center gap-2">
+                                    @Html.Icon("sync_alt", "w-[16px] h-[16px] text-base md:text-lg shrink-0")
+                                    @Language.AlwaysOnAGHealth
+                                </span>
+                            </button>
+                        </li>
+                        <li role="presentation" class="shrink-0">
+                            <button type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    class="status-tab flex items-center gap-1.5 py-2 px-3 border-b-2 text-slate-600 dark:text-slate-400 border-transparent dark:border-transparent hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 font-medium transition-all group"
+                                    data-action="switch-status-item"
+                                    data-key="large-table"
+                                    id="tab-btn-large-table">
+                                <span class="font-mono font-medium tracking-tight flex items-center justify-center gap-2">
+                                    @Html.Icon("table_rows", "w-[16px] h-[16px] text-base md:text-lg shrink-0")
+                                    @Language.LargeTables
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="status-pane transition-opacity duration-300 opacity-100" id="pane-alwayson">
+                        <div class="px-2">
+                            <div class="flex justify-between flex-wrap sm:flex-nowrap items-center mb-3 mt-3">
+                                <div class="flex items-center gap-2">
+                                    <h6 class="text-slate-500 dark:text-slate-100 text-[12px] md:text-[12px] font-mono">
+                                        @Language.StatusDetails
+                                    </h6>
+                                </div>
+                                <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
+                                    <span class="uppercase">@Language.Replica:</span>
+                                    <span id="alwayson-badge"></span>
+                                </span>
+                            </div>
+                            <div class="rounded-lg overflow-hidden">
+                                <!--bg-[#142033]-->
+                                <div class="max-h-[300px] overflow-y-auto snap-mandatory snap-y">
+                                    <table class="w-full font-mono text-xs text-left text-slate-800 dark:text-slate-200" id="table-alwayson">
+                                        <thead class="top-0 z-10 sticky bg-slate-100 dark:bg-[#09101c] text-xs text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                                            <tr>
+                                                <th class="px-3 py-2.5 whitespace-nowrap">@Language.Database</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap">@Language.ReplicaServer</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap">@Language.Role</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap">@Language.Connection</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap">@Language.SyncState</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap text-center">@Language.Health</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.LogQueue</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.RedoQueue</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.Log_Rate</th>
+                                                <th class="px-3 py-2.5 whitespace-nowrap text-right">@Language.RedoRate</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-200 dark:divide-[#142033]/40 text-xs">
+                                            <tr>
+                                                <td colspan="20">
+                                                    <div class="animate-pulse">
+                                                        <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded mb-2"></div>
+
+                                                        <div class="space-y-4">
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 mt-3 px-2 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
+                            <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-300 text-xs uppercase">@Language.AutoFailover: @Language.Enabled</span>
+                        </div>
+                    </div>
+
+                    <div class="status-pane transition-opacity duration-300 hidden opacity-0" id="pane-large-table">
+                        <div class="px-2">
+                            <div class="flex justify-between items-center flex-wrap sm:flex-nowrap mb-3">
+                                <div class="flex items-center gap-2">
+                                    <h6 class="text-slate-500 dark:text-slate-100 text-[12px] md:text-[12px] font-mono">
+                                        @Language.StatusDetails
+                                    </h6>
+                                </div>
+                                <span class="bg-slate-200 dark:bg-slate-500/20 shadow-sm px-2.5 py-1.5 rounded font-mono font-medium text-slate-600 dark:text-slate-400 text-xs">
+                                    <span class="uppercase">@Language.LargeTables:</span>
+                                    <span id="table-large-badge"></span>
+                                </span>
+                            </div>
+                            <div class="rounded-lg overflow-hidden">
+                                <!--bg-[#142033]-->
+                                <div class="max-h-[300px] overflow-y-auto snap-mandatory snap-y">
+                                    <table class="w-full font-mono text-xs text-left text-slate-800 dark:text-slate-200" id="table-large">
+                                        <thead class="top-0 z-10 sticky">
+                                            <tr class="bg-slate-100 dark:bg-[#0a1220] text-slate-600 dark:text-slate-400 text-xs uppercase">
+                                                <th class="px-3 py-2.5">@Language.TableName</th>
+                                                <th class="px-3 py-2.5">@Language.Database</th>
+                                                <th class="px-3 py-2.5">@Language.TotalRows</th>
+                                                <th class="px-3 py-2.5">@Language.Level</th>
+                                                <th class="px-3 py-2.5 text-center">@Language.Reserved</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-xs divide-y divide-slate-200 dark:divide-[#142033]/40">
+                                            <tr>
+                                                <td colspan="5">
+                                                    <div class="animate-pulse">
+                                                        <div class="h-10 bg-gray-200 dark:bg-[#323d53] rounded mb-2"></div>
+
+                                                        <div class="space-y-4">
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                            <div class="h-6 bg-gray-200 dark:bg-[#323d53] rounded"></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 mt-3 px-2 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
+                            <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-cyan-700 dark:text-cyan-300 text-xs uppercase">
+                                @Language.TotalCapacity:
+                                <span id="total-tables-capacity">0 GB</span>
+                            </span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 -mx-4 mt-3 -mb-4 px-4 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
-                <span class="shadow-sm px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-xs">@Language.AutoFailover: @Language.Enabled</span>
+                <!--<div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 -mx-4 mt-3 -mb-4 px-4 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
+                    <span class="shadow-sm px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-xs">@Language.AutoFailover: @Language.Enabled</span>-->
                 <!-- <span
                     class="bg-emerald-100 dark:bg-emerald-500/20 shadow-sm px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-xs"
                     >HEALTH CHECK TIMEOUT: 30000ms</span
                 > -->
+                <!--</div>-->
             </div>
         </div>
-    </div>
 </main>
 
 <!-- Modal -->
@@ -563,6 +760,7 @@
                     critical = Language.Critical,
                     high = Language.High,
                     warning = Language.Warning,
+                    unknown = Language.Unknown,
                     medium = Language.Medium,
                     low = Language.Low,
                     noData = Language.NoData,
@@ -609,7 +807,9 @@
                     copied = Language.Copied,
                     selectStatus = Language.SelectStatus,
                     switchedToStorageTelemetry = Language.SwitchedToStorageTelemetry,
-                    good = Language.Good
+                    good = Language.Good,
+                    waitTime = Language.WaitTime,
+                    latency = Language.Latency
                 }));
     </script>
     <script type="module" src="@Url.Content("~/Scripts/custom/objects/index.js")"></script>
