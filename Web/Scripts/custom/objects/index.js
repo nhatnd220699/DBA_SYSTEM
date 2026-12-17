@@ -1008,33 +1008,9 @@ const STATUS_CONFIG = {
 };
 
 const ICONS = {
-    check: `
-        <svg class="h-4 w-4" fill="none"
-             viewBox="0 0 24 24"
-             stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M5 13l4 4L19 7"/>
-        </svg>
-    `,
-    warning: `
-        <svg class="h-4 w-4" fill="none"
-             viewBox="0 0 24 24"
-             stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 9v3.75m0 3.75h.008v.008H12v-.008z"/>
-        </svg>
-    `,
-    unknown: `
-        <svg class="h-4 w-4" fill="none"
-             viewBox="0 0 24 24"
-             stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 6v6m0 4h.01"/>
-        </svg>
-    `
+    check: renderIcon('check', 'w-[20px] h-[20px] shrink-0'),
+    warning: renderIcon('exclamation', 'w-[20px] h-[20px] shrink-0'),
+    unknown: renderIcon('question', 'w-[20px] h-[20px] shrink-0'),
 };
 
 
@@ -1065,21 +1041,6 @@ function updateMonitorCard(type, data, primary, secondary) {
     const secondaryText = card.querySelector('[data-role="right"]');
     const dividerBot = card.querySelector('[data-role="divider-bot"]');
     const dividerTop = card.querySelector('[data-role="divider-top"]');
-
-    //// Reset màu cũ
-    //card.classList.remove(
-    //    "border-slate-200", "border-emerald-200",
-    //    "border-amber-200", "border-red-200",
-    //    "bg-white", "bg-amber-50/40", "bg-red-50/40"
-    //);
-
-    //card.classList.add(config.borderColor, config.cardBg);
-
-    //icon.className = `flex h-8 w-8 items-center justify-center rounded-full text-white ${config.iconBg}`;
-    //icon.innerHTML = ICONS[config.icon];
-
-    //statusText.className = `text-sm font-semibold tabular-nums ${config.textColor}`;
-    //statusText.textContent = config.label;
 
     // Xóa màu trạng thái cũ
     card.classList.remove(...ALL_STATUS_CLASSES);
@@ -1176,7 +1137,7 @@ async function getDpaStatus() {
         const result = await ApiClient.post(API_ENDPOINT, params);
         let data = parseApiData(result, []);
 
-        console.log(data)
+        //console.log(data)
 
         document.getElementById('database-name-badge').innerHTML = data.server_name || "SERVER_NAME";
 

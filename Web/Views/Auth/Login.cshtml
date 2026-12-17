@@ -1,6 +1,6 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout_Auth.cshtml";
-    ViewBag.Title = "Login";
+    ViewBag.Title = Language.LogIn;
 
     var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
 
@@ -149,7 +149,7 @@
         </div>
         <div class="flex flex-col items-center text-center">
             <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center shadow-sm text-blue-600 mb-4">
-                @Html.Icon("verified_user", "w-[36px] h-[36px] text-xl text-base shrink-0")
+                @Html.Icon("robot", "w-[40px] h-[40px] shrink-0")
             </div>
 
             <span class="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-1.5">

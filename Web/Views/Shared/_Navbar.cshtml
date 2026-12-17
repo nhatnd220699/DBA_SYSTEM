@@ -245,19 +245,7 @@
 
                 <div class="relative">
                     <div class="flex justify-center items-center bg-gradient-to-br from-cyan-500/70 to-blue-600/70 shadow rounded-xl w-8 h-8 font-mono font-bold text-white text-xs">
-                        @if (string.Equals(user.Role, "SUPER_ADMIN", StringComparison.OrdinalIgnoreCase))
-                        {
-                            @Html.Icon("cat", "w-[24px] h-[24px]")
-
-                        }
-                        else if (string.Equals(user.Role, "KITCHEN_ADMIN", StringComparison.OrdinalIgnoreCase))
-                        {
-                            @Html.Icon("chicken", "w-[24px] h-[24px]")
-                        }
-                        else
-                        {
-                            @Html.Icon("person", "w-[18px] h-[18px] shrink-0")
-                        }
+                        @Html.Icon(user.Icon ?? "person", "w-[24px] h-[24px]")
                     </div>
                     <span class="right-0 bottom-0 absolute bg-emerald-400 rounded-full ring-white dark:ring-[#070d17] ring-2 w-2.5 h-2.5"></span>
                 </div>

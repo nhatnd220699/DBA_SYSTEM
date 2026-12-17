@@ -229,17 +229,14 @@
                         <!-- CPU -->
                         <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="cpu">
                             <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
-                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.CpuStatus</span>
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
+                                    @Html.Icon("cpu", "w-[18px] h-[18px] shrink-0")
+                                    @Language.CpuStatus
+                                </span>
                             </div>
                             <div class="my-3 flex flex-col items-center gap-1.5 text-center">
                                 <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
-                                    <svg class="h-4 w-4" fill="none"
-                                         viewBox="0 0 24 24"
-                                         stroke="currentColor" stroke-width="2.5">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              d="M12 6v6m0 4h.01" />
-                                    </svg>
+                                    @Html.Icon("question", "w-[20px] h-[20px] shrink-0")
                                 </div>
                                 <p class="text-sm font-semibold text-slate-800 tabular-nums" data-role="status">@Language.Analyzing...</p>
                             </div>
@@ -252,17 +249,14 @@
                         <!-- Bộ nhớ -->
                         <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="memory">
                             <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
-                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.MemoryStatus</span>
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
+                                    @Html.Icon("memory", "w-[18px] h-[18px] shrink-0")
+                                    @Language.MemoryStatus
+                                </span>
                             </div>
                             <div class="my-3 flex flex-col items-center gap-1.5 text-center">
                                 <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
-                                    <svg class="h-4 w-4" fill="none"
-                                         viewBox="0 0 24 24"
-                                         stroke="currentColor" stroke-width="2.5">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              d="M12 6v6m0 4h.01" />
-                                    </svg>
+                                    @Html.Icon("question", "w-[20px] h-[20px] shrink-0")
                                 </div>
                                 <p class="text-sm font-semibold text-slate-800 tabular-nums" data-role="status">@Language.Analyzing...</p>
                             </div>
@@ -275,17 +269,13 @@
                         <!-- Ổ cứng -->
                         <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="disk">
                             <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
-                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.DiskStatus</span>
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1"> 
+                                @Html.Icon("hard_drive", "w-[18px] h-[18px] shrink-0")
+                                @Language.DiskStatus</span>
                             </div>
                             <div class="my-3 flex flex-col items-center gap-1.5 text-center">
                                 <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
-                                    <svg class="h-4 w-4" fill="none"
-                                         viewBox="0 0 24 24"
-                                         stroke="currentColor" stroke-width="2.5">
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              d="M12 6v6m0 4h.01" />
-                                    </svg>
+                                    @Html.Icon("question", "w-[20px] h-[20px] shrink-0")
                                 </div>
                                 <p class="text-sm font-semibold text-slate-800 tabular-nums" data-role="status">@Language.Analyzing...</p>
                             </div>
@@ -295,50 +285,23 @@
                             </div>
                         </div>
 
-                        <!-- Top SQL gây vấn đề -->
-                        @*<div class="flex flex-col justify-between rounded-md border border-red-200 bg-white p-3.5" data-monitor="top-sql">
-                            <div class="border-b border-slate-100 pb-2 text-center">
-                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-600">Top SQL gây vấn đề</span>
-                            </div>
-                            <div class="my-2 flex flex-col items-center justify-center rounded bg-red-700 px-3 py-2.5 text-center text-white"  data-role="sql-badge">
-                                <span class="text-2xl font-bold leading-none tabular-nums" data-role="sql-time">3</span>
-                                <span class="mt-1 text-xs font-medium text-red-100" data-role="sql-status">truy vấn chậm (&gt; 2s)</span>
-                            </div>
-                            <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs">
-                                <span class="truncate font-mono text-slate-600" data-role="sql-name" title="SELECT * FROM dbo.Orders WHERE...">SELECT * FROM dbo.Orders...</span>
-                                <span class="ml-2 shrink-0 font-semibold text-red-700 tabular-nums" data-role="sql-type">4.2s</span>
-                            </div>
-                        </div>*@
-
                         <div data-monitor="top_sql" class="flex flex-col justify-between rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121c2d] p-3.5">
                             <div class="border-b border-slate-100 dark:border-slate-700 pb-2 text-center">
-                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300">@Language.TopProblematicSQL</span>
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
+                                    @Html.Icon("sql", "w-[18px] h-[18px] shrink-0")
+                                    @Language.TopProblematicSQL
+                                </span>
                             </div>
 
                             <div class="my-2 flex flex-col items-center justify-center rounded bg-slate-500 px-3 py-2.5 text-center text-white"
                                  data-role="sql-badge">
-
-                                <span data-role="sql-time"
-                                      class="text-2xl font-bold leading-none tabular-nums">
-                                    --
-                                </span>
-
-                                <span data-role="sql-wait"
-                                      class="mt-1 text-xs font-medium">
-                                    Đang xác định...
-                                </span>
+                                <span data-role="sql-time" class="text-2xl font-bold leading-none tabular-nums">--</span>
+                                <span data-role="sql-wait" class="mt-1 text-xs font-medium">@Language.Analyzing...</span>
                             </div>
 
                             <div class="flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700 pt-2 text-xs">
-                                <span data-role="sql-name"
-                                      class="min-w-0 truncate font-mono text-slate-600 dark:text-slate-300">
-                                    --
-                                </span>
-
-                                <span data-role="sql-type"
-                                      class="shrink-0 font-semibold text-slate-600 dark:text-slate-400">
-                                    --
-                                </span>
+                                <span data-role="sql-name" class="min-w-0 truncate font-mono text-slate-600 dark:text-slate-300">--</span>
+                                <span data-role="sql-type" class="shrink-0 font-semibold text-slate-600 dark:text-slate-400">--</span>
                             </div>
                         </div>
                     </div>
@@ -481,7 +444,7 @@
                                     data-key="large-table"
                                     id="tab-btn-large-table">
                                 <span class="font-mono font-medium tracking-tight flex items-center justify-center gap-2">
-                                    @Html.Icon("table_rows", "w-[16px] h-[16px] text-base md:text-lg shrink-0")
+                                    @Html.Icon("table_sharp", "w-[16px] h-[16px] text-base md:text-lg shrink-0")
                                     @Language.LargeTables
                                 </span>
                             </button>
@@ -595,7 +558,7 @@
                             </div>
                         </div>
                         <div class="flex justify-between items-center bg-slate-100/60 dark:bg-[#0a1220]/60 mt-3 px-2 py-3 pt-3 rounded-b-xl font-mono text-slate-600 dark:text-slate-400 text-xs">
-                            <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-cyan-700 dark:text-cyan-300 text-xs uppercase">
+                            <span class="px-2.5 py-0.5 rounded font-mono font-semibold text-emerald-700 dark:text-emerald-300 text-xs uppercase">
                                 @Language.TotalCapacity:
                                 <span id="total-tables-capacity">0 GB</span>
                             </span>

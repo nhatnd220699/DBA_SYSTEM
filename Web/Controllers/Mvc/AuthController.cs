@@ -57,6 +57,10 @@ namespace Web.Controllers.Mvc
                     return View();
                 }
 
+                string[] icons ={ "cat", "chicken", "tropical_fish", "ram", "panda", "snail", "tiger", "crab", "octopus"};
+                var random = new Random();
+                string randomIcon = icons[random.Next(icons.Length)];
+
                 // Validate password
                 UserInfo userInfo = new UserInfo
                 {
@@ -65,7 +69,8 @@ namespace Web.Controllers.Mvc
                     EmployeeName = member.Fullname,
                     Email = member.Email,
                     Department = member.Department,
-                    Role = member.Role
+                    Role = member.Role,
+                    Icon = randomIcon
                 };
 
                 // Tạo FormsAuthenticationTicket
