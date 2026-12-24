@@ -691,6 +691,15 @@ namespace Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Overview status changed.
+        /// </summary>
+        public static string OverviewStatusChanged {
+            get {
+                return ResourceManager.GetString("OverviewStatusChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Owner.
         /// </summary>
         public static string Owner {

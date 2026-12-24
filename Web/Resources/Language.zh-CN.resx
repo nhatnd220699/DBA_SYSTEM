@@ -468,4 +468,7 @@
   <data name="Latency" xml:space="preserve">
     <value>延迟</value>
   </data>
+  <data name="OverviewStatusChanged" xml:space="preserve">
+    <value>总览状态已切换</value>
+  </data>
 </root>

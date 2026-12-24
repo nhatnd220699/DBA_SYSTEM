@@ -1137,9 +1137,16 @@ async function getDpaStatus() {
         const result = await ApiClient.post(API_ENDPOINT, params);
         let data = parseApiData(result, []);
 
-        //console.log(data)
+        console.log(data)
 
         document.getElementById('database-name-badge').innerHTML = data.server_name || "SERVER_NAME";
+
+        updateMonitorCard(
+            "turning",
+            data?.turing,
+            `Avg: ${formatMetric(data?.turing?.cpu_avg)}`,
+            `Max: ${formatMetric(data?.turing?.cpu_max)}`
+        );
 
         updateMonitorCard(
             "cpu",
@@ -1163,9 +1170,17 @@ async function getDpaStatus() {
         );
 
         updateTopSQL(data?.top_sql);
-        
+
     } catch (err) {
         console.error(err.message);
+    } finally {
+        document.querySelectorAll('.monitor-item').forEach(item => {
+            item.classList.remove('hidden');
+        });
+
+        document.querySelectorAll('.monitor-skeleton-item').forEach(item => {
+            item.classList.add('hidden');
+        });
     }
 }
 
@@ -2067,6 +2082,8 @@ function handleSwitchStatusItem(tab) {
     const key = tab?.dataset.key;
     if (!key) return;
 
+    const tabName = tab.dataset.tabName ?? "";
+
     // 1. Update Bootstrap Tabs styling
     const tabButtons = document.querySelectorAll('.status-tab');
     tabButtons.forEach((btn) => {
@@ -2097,6 +2114,8 @@ function handleSwitchStatusItem(tab) {
             activePane.classList.remove('opacity-0');
         }, 20);
     }
+
+    Toast.info(i18n.overviewStatusChanged + (tabName ? `: ${tabName}` : ''), { position: 'bottom-right' })
 }
 
 function handleExpandAll() {

@@ -468,4 +468,7 @@
   <data name="Latency" xml:space="preserve">
     <value>Độ trễ</value>
   </data>
+  <data name="OverviewStatusChanged" xml:space="preserve">
+    <value>Đã chuyển trạng thái tổng quan</value>
+  </data>
 </root>

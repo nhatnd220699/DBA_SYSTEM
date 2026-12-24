@@ -18,7 +18,7 @@
                 </div>
             </div>
             <div class="flex justify-center items-center bg-slate-100 dark:bg-[#16233b] rounded-xl w-9 md:w-12 h-9 md:h-12 text-slate-500 dark:text-slate-400 shrink-0">
-                @Html.Icon("warning", "w-[24px] h-[24px] shrink-0")
+                @Html.Icon("report", "w-[24px] h-[24px] shrink-0")
             </div>
         </div>
 
@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="flex justify-center items-center bg-slate-100 dark:bg-[#16233b] rounded-xl w-9 md:w-12 h-9 md:h-12 text-slate-500 dark:text-slate-400 shrink-0">
-                @Html.Icon("report", "w-[24px] h-[24px] shrink-0")
+                @Html.Icon("warning", "w-[24px] h-[24px] shrink-0")
             </div>
         </div>
 
@@ -225,9 +225,29 @@
                         </span>*@
                 </div>
                 <div class="rounded-lg">
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                        <!-- Turning -->
+                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5 monitor-item hidden" data-monitor="turning">
+                            <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
+                                    @Html.Icon("tracking", "w-[18px] h-[18px] shrink-0")
+                                    Turning
+                                </span>
+                            </div>
+                            <div class="my-3 flex flex-col items-center gap-1.5 text-center">
+                                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
+                                    @Html.Icon("question", "w-[20px] h-[20px] shrink-0")
+                                </div>
+                                <p class="text-sm font-semibold text-slate-800 tabular-nums" data-role="status">@Language.Analyzing...</p>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs text-slate-500 dark:text-slate-300 tabular-nums" data-role="divider-top">
+                                <span data-role="left">---</span>
+                                <span data-role="right">---</span>
+                            </div>
+                        </div>
+
                         <!-- CPU -->
-                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="cpu">
+                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5 monitor-item hidden" data-monitor="cpu">
                             <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
                                 <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
                                     @Html.Icon("cpu", "w-[18px] h-[18px] shrink-0")
@@ -247,7 +267,7 @@
                         </div>
 
                         <!-- Bộ nhớ -->
-                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="memory">
+                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5 monitor-item hidden" data-monitor="memory">
                             <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
                                 <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
                                     @Html.Icon("memory", "w-[18px] h-[18px] shrink-0")
@@ -267,11 +287,12 @@
                         </div>
 
                         <!-- Ổ cứng -->
-                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5" data-monitor="disk">
+                        <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5 monitor-item hidden" data-monitor="disk">
                             <div class="border-b border-slate-100 pb-2 text-center" data-role="divider-bot">
-                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1"> 
-                                @Html.Icon("hard_drive", "w-[18px] h-[18px] shrink-0")
-                                @Language.DiskStatus</span>
+                                <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
+                                    @Html.Icon("hard_drive", "w-[18px] h-[18px] shrink-0")
+                                    @Language.DiskStatus
+                                </span>
                             </div>
                             <div class="my-3 flex flex-col items-center gap-1.5 text-center">
                                 <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-400 text-white" data-role="icon">
@@ -285,7 +306,7 @@
                             </div>
                         </div>
 
-                        <div data-monitor="top_sql" class="flex flex-col justify-between rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121c2d] p-3.5">
+                        <div data-monitor="top_sql" class="flex flex-col justify-between rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121c2d] p-3.5 monitor-item hidden">
                             <div class="border-b border-slate-100 dark:border-slate-700 pb-2 text-center">
                                 <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-300 flex items-center justify-center gap-1">
                                     @Html.Icon("sql", "w-[18px] h-[18px] shrink-0")
@@ -304,6 +325,41 @@
                                 <span data-role="sql-type" class="shrink-0 font-semibold text-slate-600 dark:text-slate-400">--</span>
                             </div>
                         </div>
+
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            if (i < 4)
+                            {
+                                <div class="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-3.5 animate-pulse monitor-skeleton-item">
+                                    <div class="border-b border-slate-100 pb-2 text-center">
+                                        <span class="bg-gray-200 dark:bg-[#323d53] h-8 flex items-center justify-center gap-1 rounded-md">
+                                        </span>
+                                    </div>
+                                    <div class="my-3 flex flex-col items-center gap-1.5 text-center">
+                                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 dark:bg-[#323d53]">
+                                        </div>
+                                        <p class="text-sm font-semibold text-slate-800 tabular-nums bg-gray-200 dark:bg-[#323d53] h-8 w-[50%] md:w-[50%] rounded-md" ></p>
+                                    </div>
+                                    <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs text-slate-500 dark:text-slate-300 tabular-nums bg-gray-200 dark:bg-[#323d53] h-8 rounded-md">
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="flex flex-col justify-between rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121c2d] p-3.5 animate-pulse monitor-skeleton-item">
+                                    <div class="border-b border-slate-100 dark:border-slate-700 pb-2 text-center">
+                                        <span class="bg-gray-200 dark:bg-[#323d53] h-8 flex items-center justify-center gap-1 rounded-md">
+                                        </span>
+                                    </div>
+
+                                    <div class="my-2 flex flex-col items-center justify-center rounded px-3 py-2.5 bg-gray-200 dark:bg-[#323d53] h-[60px] rounded-md">
+                                    </div>
+
+                                    <div class="flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-700 pt-2 text-xs bg-gray-200 dark:bg-[#323d53] h-8 rounded-md">
+                                    </div>
+                                </div>
+                            }
+                        }
                     </div>
                 </div>
             </div>
@@ -428,6 +484,7 @@
                                     class="status-tab flex items-center gap-1.5 py-2 px-3 border-b-2 text-cyan-700 dark:text-cyan-300 border-cyan-300 dark:border-cyan-400 hover:text-slate-900 dark:hover:text-white font-semibold transition-all group"
                                     data-action="switch-status-item"
                                     data-key="alwayson"
+                                    data-tab-name="@Language.AlwaysOnAGHealth"
                                     id="tab-btn-alwayson">
                                 <span class="font-mono font-medium tracking-tight flex items-center justify-center gap-2">
                                     @Html.Icon("sync_alt", "w-[16px] h-[16px] text-base md:text-lg shrink-0")
@@ -442,6 +499,7 @@
                                     class="status-tab flex items-center gap-1.5 py-2 px-3 border-b-2 text-slate-600 dark:text-slate-400 border-transparent dark:border-transparent hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 font-medium transition-all group"
                                     data-action="switch-status-item"
                                     data-key="large-table"
+                                    data-tab-name="@Language.LargeTables"
                                     id="tab-btn-large-table">
                                 <span class="font-mono font-medium tracking-tight flex items-center justify-center gap-2">
                                     @Html.Icon("table_sharp", "w-[16px] h-[16px] text-base md:text-lg shrink-0")
@@ -772,7 +830,8 @@
                     switchedToStorageTelemetry = Language.SwitchedToStorageTelemetry,
                     good = Language.Good,
                     waitTime = Language.WaitTime,
-                    latency = Language.Latency
+                    latency = Language.Latency,
+                    overviewStatusChanged = Language.OverviewStatusChanged
                 }));
     </script>
     <script type="module" src="@Url.Content("~/Scripts/custom/objects/index.js")"></script>

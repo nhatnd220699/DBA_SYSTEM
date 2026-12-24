@@ -468,4 +468,7 @@
   <data name="Latency" xml:space="preserve">
     <value>Latency</value>
   </data>
+  <data name="OverviewStatusChanged" xml:space="preserve">
+    <value>Overview status changed</value>
+  </data>
 </root>
