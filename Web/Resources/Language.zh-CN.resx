@@ -471,4 +471,7 @@
   <data name="OverviewStatusChanged" xml:space="preserve">
     <value>总览状态已切换</value>
   </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>时间戳</value>
+  </data>
 </root>

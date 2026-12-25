@@ -471,4 +471,7 @@
   <data name="OverviewStatusChanged" xml:space="preserve">
     <value>Overview status changed</value>
   </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
 </root>

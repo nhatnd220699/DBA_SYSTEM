@@ -471,4 +471,7 @@
   <data name="OverviewStatusChanged" xml:space="preserve">
     <value>Đã chuyển trạng thái tổng quan</value>
   </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Mốc thời gian</value>
+  </data>
 </root>

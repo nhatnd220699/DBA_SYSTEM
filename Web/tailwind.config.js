@@ -16,6 +16,10 @@ module.exports = {
                 sans: ['var(--font-family-base)'],
                 mono: ['var(--font-family-mono)']
             },
+            transitionTimingFunction: {
+                'soft-out': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                'soft-in': 'cubic-bezier(0.4, 0, 0.2, 1)',
+            }
         },
     },
 
