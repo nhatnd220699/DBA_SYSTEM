@@ -48,18 +48,18 @@ namespace Web.Controllers.Mvc
             try
             {
 
-                //Member member = await _service.GetMemberByIdAsync(username, password);
+                Member member = await _service.GetMemberByIdAsync(username, password);
 
-                Member member = new Member
-                {
-                    Department = "QMS",
-                    Email = "Max.Nguyen1@quantqmh.com",
-                    Fullname = "Max Nguyen",
-                    Id = 1,
-                    Password = "",
-                    Role = "SUPER_ADMIN",
-                    Username = "V5120002"
-                };
+                //Member member = new Member
+                //{
+                //    Department = "QMS",
+                //    Email = "Harry.Potter@quantaqmh.com",
+                //    Fullname = "Harry Potter",
+                //    Id = 1,
+                //    Password = "",
+                //    Role = "SUPER_ADMIN",
+                //    Username = "V5120002"
+                //};
 
                 if (member == null)
                 {

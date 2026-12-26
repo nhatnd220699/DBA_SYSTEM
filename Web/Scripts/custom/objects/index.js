@@ -729,7 +729,7 @@ function renderIncidentDetailByCategory(data, state) {
         return;
     }
 
-    console.log(data)
+    //console.log(data)
 
     const table = document.createElement('table');
     table.id = 'tbl-incident-details-by-category';
@@ -742,7 +742,7 @@ function renderIncidentDetailByCategory(data, state) {
         const colspan = Object.keys(columnMap).length;
 
         tbody.innerHTML = `
-            <tr>
+            <tr>f
                 <td colspan="${colspan}" class="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
                     No data found
                 </td>
@@ -1991,10 +1991,13 @@ function handleToggleIncident(btn) {
     renderIncidentDirectory(incidentGroupsData_Beta, appState);
 }
 
+let closeTimer = null;
+
 function frameOpenModal(modal) {
+
     const panel = modal.querySelector('[data-element="panel"]');
 
-    if (modal && panel) {
+    if (modal) {
         modal.classList.remove('transition-none', 'hidden');
         panel.classList.remove('transition-none');
         modal.classList.add('transition-all', 'duration-300', 'ease-soft-out');
@@ -2003,9 +2006,8 @@ function frameOpenModal(modal) {
         requestAnimationFrame(() => {
             modal.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
             modal.classList.add('opacity-100', 'visible', 'pointer-events-auto');
-            modal.setAttribute('aria-hidden', 'false');
 
-            panel.classList.remove('opacity-0', 'scale-[0.96]', 'translate-y-2');
+            panel.classList.remove('opacity-0', 'scale-[0.95]', 'translate-y-2');
             panel.classList.add('opacity-100', 'scale-100', 'translate-y-0');
         });
     }
@@ -2017,14 +2019,13 @@ function frameCloseModal(modal) {
     if (modal && panel) {
         modal.classList.remove('duration-300', 'ease-soft-out');
         panel.classList.remove('duration-300', 'ease-soft-out');
-        modal.classList.add('duration-200', 'ease-soft-in');
-        panel.classList.add('duration-200', 'ease-soft-in');
+        modal.classList.add('duration-300', 'ease-soft-in');
+        panel.classList.add('duration-300', 'ease-soft-in');
 
         modal.classList.add('opacity-0', 'invisible', 'pointer-events-none');
         modal.classList.remove('opacity-100', 'visible', 'pointer-events-auto');
-        modal.setAttribute('aria-hidden', 'true');
 
-        panel.classList.add('opacity-0', 'scale-[0.96]', 'translate-y-2');
+        panel.classList.add('opacity-0', 'scale-[0.95]', 'translate-y-2');
         panel.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
     }
 }
