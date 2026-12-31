@@ -1,4 +1,4 @@
-﻿import { Popup, Toast, ActionLock, ApiClient, renderIcon, NumberUtils, StringUtils } from '../modules/app.js';
+﻿import { ApiClient, NumberUtils, StringUtils, Toast, renderIcon } from '../modules/app.js';
 
 const
     DBA_ERRORLOG = 'dba_errorlog',
@@ -66,10 +66,6 @@ function debounce(callback, waitMs) {
         clearTimeout(timerId);
         timerId = setTimeout(() => callback(...args), waitMs);
     };
-}
-
-function escape(value) {
-    return StringUtils.escapeHtml(String(value ?? ''));
 }
 
 const appState = {
@@ -266,6 +262,7 @@ async function getErrorSummary() {
 
     } catch (err) {
         console.error(err.message);
+        Toast.error('Unable to load error summary');
     } finally {
         document.querySelector('.error-summary-skeleton').classList.add('hidden');
         document.querySelector('.error-summary-container').classList.remove('hidden');
@@ -287,8 +284,8 @@ function formatTableRows(rowCount) {
     }
 
     return `
-        <span class="${cssClass}">
-            ${value.toLocaleString()}
+        <span class="${cssClass}" title="${new Intl.NumberFormat(document.documentElement.lang || 'zh-CN').format(value)}">
+            ${NumberUtils.formatCount(value)}
         </span>
     `;
 }
@@ -349,6 +346,7 @@ async function getLargeTable() {
         }
     } catch (err) {
         html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">${err.message}</td></tr>`;
+        Toast.error('Unable to load large table');
     }
 
     tableLargeBadge.textContent = data && data.length >= 0 ? data.length : 0;
@@ -502,6 +500,10 @@ async function getDiskSpace() {
 
     } catch (err) {
         console.error(err.message);
+        Toast.error('Unable to load disk space');
+    }
+    finally {
+        document.getElementById("disk-space-skeleton")?.classList.add('hidden');
     }
 }
 
@@ -618,6 +620,7 @@ async function getAlwaysOnStatus() {
         }
     } catch (err) {
         html = `<tr><td colspan="50" class="px-3 py-2.5 whitespace-nowrap font-bold text-rose-700 dark:text-rose-400">${err.message}</td></tr>`;
+        Toast.error('Unable to load always on');
     }
 
     alwaysonBadge.textContent = data && data.length >= 0 ? data.length : 0;
@@ -978,6 +981,15 @@ const STATUS_CONFIG = {
         icon: "check",
         dividerBorderBg: "border-emerald-100 dark:border-emerald-800"
     },
+    LEARNING: {
+        label: i18n.normal,
+        iconBg: "bg-emerald-600 dark:bg-emerald-500",
+        textColor: "text-emerald-700 dark:text-emerald-400",
+        borderColor: "border-emerald-200 dark:border-emerald-800",
+        cardBg: "bg-white dark:bg-[#121c2d]",
+        icon: "check",
+        dividerBorderBg: "border-emerald-100 dark:border-emerald-800"
+    },
     WARNING: {
         label: i18n.warning,
         iconBg: "bg-amber-500 dark:bg-amber-500",
@@ -1004,7 +1016,7 @@ const STATUS_CONFIG = {
         cardBg: "bg-slate-50 dark:bg-slate-900",
         icon: "unknown",
         dividerBorderBg: "border-slate-100 dark:border-slate-800/80"
-    }
+    },
 };
 
 const ICONS = {
@@ -1137,15 +1149,17 @@ async function getDpaStatus() {
         const result = await ApiClient.post(API_ENDPOINT, params);
         let data = parseApiData(result, []);
 
-        //console.log(data)
+        console.log(data)
+
+        window.DPA_STATUS = data;
 
         document.getElementById('database-name-badge').innerHTML = data.server_name || "SERVER_NAME";
 
         updateMonitorCard(
-            "turning",
-            data?.turing,
-            `Avg: ${formatMetric(data?.turing?.cpu_avg)}`,
-            `Max: ${formatMetric(data?.turing?.cpu_max)}`
+            "tuning_sql",
+            data?.tuning_sql,
+            `Critical: ${formatMetric(data?.tuning_sql?.critical)}`,
+            `Warning: ${formatMetric(data?.tuning_sql?.warning)}`
         );
 
         updateMonitorCard(
@@ -2727,9 +2741,9 @@ document.addEventListener('DOMContentLoaded', async function () {
                 getKpis(),
                 getErrorSummary(),
                 getDpaStatus(),
+                getDiskSpace(),
                 getAlwaysOnStatus(),
                 getLargeTable(),
-                getDiskSpace(),
             ]);
         } catch (err) {
             console.error(err.message);

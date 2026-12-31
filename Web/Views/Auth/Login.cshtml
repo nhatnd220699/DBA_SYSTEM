@@ -176,7 +176,7 @@
 
                 <div class="mb-3">
                     <label class="block text-sm text-slate-800 font-semibold mb-1.5"
-                           for="badge-id">
+                           for="username-input">
                         @Language.UserName
                     </label>
 
@@ -185,11 +185,11 @@
                             @Html.Icon("person", "w-[22px] h-[22px] text-xl text-base shrink-0")
                         </span>
 
-                        <input autocomplete="username"
+                        <input autocomplete="on"
                                class="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-blue-500 focus:shadow-sm focus:outline-none"
-                               id="badge-id"
+                               id="username-input"
                                name="username"
-                               placeholder="Employee ID"
+                               placeholder="@Language.UserName"
                                required=""
                                type="text">
                     </div>
@@ -213,7 +213,7 @@
                             @Html.Icon("lock", "w-[22px] h-[22px] text-xl text-base shrink-0")
                         </span>
 
-                        <input autocomplete="current-password"
+                        <input autocomplete="on"
                                class="w-full pl-11 pr-11 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-blue-500 focus:shadow-sm focus:outline-none"
                                id="password-input"
                                name="password"
@@ -328,12 +328,10 @@
         const btn = document.getElementById("login-language-menu-btn");
         const menu = document.getElementById("login-language-dropdown");
         const arrow = document.getElementById("login-language-menu-arrow");
-        console.log(btn,menu, arrow)
 
         if (!btn || !menu) return;
 
         btn.addEventListener("click", function (e) {
-            console.log(e)
             e.stopPropagation();
 
             const isHidden = menu.classList.toggle("hidden");
@@ -354,6 +352,12 @@
                     arrow.classList.remove("rotate-180");
                 }
             }
+        });
+
+        document.getElementById('username-input').addEventListener('input', function (e) {
+            if (!e.target) return;
+
+            e.target.value = e.target?.value?.trim().toUpperCase();
         });
      });
 </script>

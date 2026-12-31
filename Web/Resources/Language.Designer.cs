@@ -88,7 +88,7 @@ namespace Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Always On AG Health.
+        ///   Looks up a localized string similar to Always on AG health.
         /// </summary>
         public static string AlwaysOnAGHealth {
             get {
@@ -1096,7 +1096,7 @@ namespace Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to User Name.
+        ///   Looks up a localized string similar to Username.
         /// </summary>
         public static string UserName {
             get {

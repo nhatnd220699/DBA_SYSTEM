@@ -1,0 +1,4 @@
+{
+  "success": true,
+  "data": "{\"server_name\" : \"QMH-NB-DB01\", \"cpu\" : {\"cpu_status\":\"NORMAL\",\"cpu_avg\":4.0000,\"cpu_max\":6.0000}, \"memory\" : {\"memory_status\":\"NORMAL\",\"memory_avg\":96.0000,\"memory_max\":96.0000}, \"disk\" : {\"disk_status\":\"NORMAL\",\"disk_read_latency_avg\":0.0000,\"disk_read_latency_max\":1.0000,\"disk_write_latency_avg\":0.0000,\"disk_write_latency_max\":1.0000}, \"top_sql\" : {\"top_sql_procedure\":\"sys.sp_OAMethod\",\"top_sql_wait_seconds\":375.0000,\"top_sql_wait_type\":\"PREEMPTIVE_OS_GETPROCADDRESS\"}, \"tuning_sql\" : {\"tuning_status\":\"LEARNING\",\"critical_query_count\":0,\"warning_query_count\":0,\"normal_query_count\":0,\"low_sample_query_count\":0,\"no_baseline_query_count\":24,\"no_execution_query_count\":6,\"max_regression_ratio\":1.16}}"
+}

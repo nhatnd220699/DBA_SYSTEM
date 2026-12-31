@@ -158,6 +158,7 @@
     <Content Include="Content\temp\large-table.json" />
     <Content Include="Content\temp\diskspace.json" />
     <Content Include="Content\temp\dpa.json" />
+    <Content Include="Content\temp\dpa_status.json" />
     <None Include="Content\temp\incident_details.json" />
     <Compile Include="Controllers\Api\DbaController.cs" />
     <Compile Include="Controllers\Api\DpaController.cs" />
@@ -181,6 +182,7 @@
     <Content Include="Content\icons\sprite.svg" />
     <Content Include="Content\images\hdd_48.png" />
     <Content Include="Scripts\custom\common\toast.js" />
+    <Content Include="Scripts\custom\objects\floating-ui.js" />
     <Content Include="Scripts\custom\objects\index - Copy.js" />
     <Content Include="Scripts\custom\objects\index-20261130.js" />
     <Content Include="Scripts\custom\objects\index.js" />
@@ -239,6 +241,8 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\libs\floating-ui\core%401.8.1.js" />
+    <Content Include="Scripts\libs\floating-ui\dom%401.8.1.js" />
     <Content Include="Scripts\libs\tailwind\tailwind.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="tailwind.config.js" />

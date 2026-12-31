@@ -124,7 +124,7 @@
     <value>Action plan</value>
   </data>
   <data name="AlwaysOnAGHealth" xml:space="preserve">
-    <value>Always On AG Health</value>
+    <value>Always on AG health</value>
   </data>
   <data name="Analyzed" xml:space="preserve">
     <value>Analyzed</value>
@@ -391,7 +391,7 @@
     <value>Are you sure you want to sign out of account?</value>
   </data>
   <data name="UserName" xml:space="preserve">
-    <value>User Name</value>
+    <value>Username</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Password</value>
